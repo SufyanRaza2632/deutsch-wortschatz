@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernwortschatz Lektion 1–4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, focused study tool — like a good language-school workbook
+   IDEA: a Karteikasten (index-card box) with Leitner compartments
+   PICTURE: the live index card at the top; its edge takes the article colour
+   COLOUR/TYPE: white paper, deep ink; der blue, die red, das green; Archivo + Atkinson Hyperlegible
+   LAYOUT: tabs, then lesson chips, then the card; one column, stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f7,#121418);--paper:light-dark(#fff,#1c1f25);--ink:light-dark(#141821,#e9ebef);
+--mut:light-dark(#5b6270,#9aa1ad);--line:light-dark(#dfe2e7,#2e333b);--soft:light-dark(#eef0f3,#262a31);
+--der:light-dark(#1f5fc8,#6ea2ff);--die:light-dark(#cf2f39,#ff7a80);--das:light-dark(#18905a,#4fd28f);--dd:light-dark(#7446c9,#b393ff);
+--ok:light-dark(#18905a,#4fd28f);--bad:light-dark(#cf2f39,#ff7a80);--acc:light-dark(#141821,#e9ebef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--der);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:16px 0 10px;flex-wrap:wrap}
+.top h1{font-size:clamp(22px,4vw,30px);font-weight:800;flex:1}
+.top h1 small{display:block;font:400 14px "Atkinson Hyperlegible",sans-serif;color:var(--mut);margin-top:4px}
+.legend{display:flex;gap:6px;font-weight:700;font-size:14px}
+.legend span{padding:3px 9px;border-radius:99px;color:#fff}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:var(--mut);font-weight:700;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 14px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip small{font-weight:400;opacity:.75}
+select,.search{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;min-height:44px;font-size:16px;max-width:100%}
+label.tog{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 6px;font-size:15px}
+label.tog input{width:20px;height:20px;accent-color:var(--ink)}
+.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}.dd{color:var(--dd)}
+.bg-der{background:var(--der)}.bg-die{background:var(--die)}.bg-das{background:var(--das)}
+/* card */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,34px);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.35);border-top:10px solid var(--soft);transition:border-color .25s}
+.card.c-der{border-top-color:var(--der)}.card.c-die{border-top-color:var(--die)}.card.c-das{border-top-color:var(--das)}.card.c-dd{border-top-color:var(--dd)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.word{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,7vw,50px);line-height:1.05;margin:22px 0 8px;overflow-wrap:anywhere;text-align:center}
+.sub{text-align:center;color:var(--mut);min-height:1.5em}
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.arts button{border:0;border-radius:12px;min-height:64px;font:800 24px Archivo,sans-serif;color:#fff}
+.arts button:disabled{opacity:.35;cursor:default}.arts button.pick{opacity:1;outline:4px solid var(--ink);outline-offset:2px}
+.fb{margin-top:20px;padding:16px;border-radius:12px;background:var(--soft);display:none}
+.fb.show{display:block}
+.fb .v{font:800 20px Archivo,sans-serif;margin-bottom:6px}
+.fb .v.ok{color:var(--ok)}.fb .v.bad{color:var(--bad)}
+.fb dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0}
+.fb dt{color:var(--mut);font-size:15px}.fb dd{margin:0}
+.rule{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ink);background:var(--paper);border-radius:6px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:12px;min-height:48px;padding:0 20px;font-weight:700;background:var(--ink);color:var(--paper)}
+.btn.sec{background:var(--soft);color:var(--ink)}
+.btn.big{flex:1}
+.play{display:flex;gap:10px;justify-content:center;margin:24px 0 10px}
+.play .btn{min-height:64px;display:inline-flex;align-items:center;gap:10px;font-size:18px}
+.play svg{width:24px;height:24px}
+.ans{width:100%;font-size:22px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.ans.ok{border-color:var(--ok)}.ans.bad{border-color:var(--bad)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.keys button{min-width:48px;min-height:44px;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;font-size:20px;font-weight:700}
+.diff{font:20px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.lab{font-size:14px;color:var(--mut);margin-top:6px}
+.diff .x{background:color-mix(in srgb,var(--bad) 25%,transparent);color:var(--bad);text-decoration:line-through}
+.diff .m{background:color-mix(in srgb,var(--ok) 25%,transparent);color:var(--ok);font-weight:700}
+.stats{display:flex;gap:16px;justify-content:center;margin:14px 0 30px;color:var(--mut);font-size:15px}
+.stats b{color:var(--ink)}
+.hint{color:var(--mut);font-size:14px;text-align:center;margin-top:8px}
+.empty{text-align:center;padding:30px 10px;color:var(--mut)}
+.warn{background:color-mix(in srgb,var(--die) 12%,var(--paper));border:1px solid var(--die);padding:10px 14px;border-radius:10px;margin-top:14px;font-size:15px}
+/* list */
+.sec{margin:26px 0 8px;font-size:18px}
+.sec span{color:var(--mut);font:400 15px "Atkinson Hyperlegible",sans-serif}
+.cat{font-size:13px;color:var(--mut);font-weight:700;margin:14px 0 4px;text-transform:none}
+.li{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.4fr);gap:4px 12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.li .w{font-weight:700}.li .p{color:var(--mut);font-size:15px}.li .d{font-size:15px}
+.sp{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.sp svg{width:18px;height:18px}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--mut);margin-left:6px;vertical-align:2px;font-weight:700}
+/* progress */
+.prog{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.prog h3{font-size:20px;margin-bottom:10px}
+.pr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.boxes{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--soft)}
+.boxes i{display:block;height:100%}
+.pr b{text-align:right;white-space:nowrap}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0 16px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}th{color:var(--mut);font-weight:700}
+td.n{text-align:right}
+footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
+@media(max-width:600px){.li{grid-template-columns:44px minmax(0,1fr)}.li .d{grid-column:2}.legend{display:none}.arts button{min-height:72px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>Lernwortschatz · Lektion 1–4<small>Artikel, Plural und Diktat – Wortschatz aus dem Kursbuch</small></h1>
+  <div class="legend" aria-hidden="true"><span class="bg-der">der</span><span class="bg-die">die</span><span class="bg-das">das</span></div></div>
+  <nav class="tabs" aria-label="Bereiche">
+    <a href="#artikel" data-v="artikel">Artikel-Trainer</a>
+    <a href="#diktat" data-v="diktat">Diktat</a>
+    <a href="#liste" data-v="liste">Wortliste</a>
+    <a href="#fortschritt" data-v="fortschritt">Fortschritt &amp; Fehler</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="bar" id="lessonBar" role="group" aria-label="Lektion"></div>
+  <div class="bar" id="optBar"></div>
+  <section id="view"></section>
+  <div id="voiceWarn"></div>
+</main>
+<footer class="wrap">Die Erklärungen sind eigene, vereinfachte Definitionen (nicht aus dem Buch). Dein Lernstand wird nur in diesem Browser gespeichert. Tastatur: Artikel mit 1 / 2 / 3, weiter mit Enter.</footer>
+<script>
+{
+const DATA = [{"id":1,"sections":[{"page":"S. 10","title":"Julia Santos begrüßt einen Gast","words":[{"t":"N","art":["die"],"w":"Eigenschaft","pl":"Eigenschaften","sg":false,"plOnly":false,"note":"","de":"typisches Merkmal oder eine Qualität einer Person oder Sache","alts":[]},{"t":"N","art":["die"],"w":"Einstellung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Haltung oder Meinung, die man zu etwas hat","alts":[]},{"t":"N","art":["der"],"w":"Empfang","pl":null,"sg":true,"plOnly":false,"note":"","de":"der Ort am Eingang einer Firma, wo Besucher begrüßt werden","alts":[]},{"t":"N","art":["die"],"w":"Flexibilität","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Fähigkeit, sich schnell auf neue Situationen einzustellen","alts":[]},{"t":"N","art":["die"],"w":"Filiale","pl":"Filialen","sg":false,"plOnly":false,"note":"","de":"eine Niederlassung (ein Geschäft oder Büro) eines Unternehmens an einem anderen Ort","alts":[]},{"t":"N","art":["die"],"w":"GmbH","pl":null,"sg":false,"plOnly":false,"note":"= Gesellschaft mit beschränkter Haftung","de":"eine Unternehmensform, bei der die Gesellschafter nur mit ihrer Einlage haften","alts":[]},{"t":"N","art":["der"],"w":"Hauptsitz","pl":"Hauptsitze","sg":false,"plOnly":false,"note":"","de":"der wichtigste Standort eines Unternehmens, wo die Leitung arbeitet","alts":[]},{"t":"N","art":["die"],"w":"IT","pl":null,"sg":true,"plOnly":false,"note":"= Informationstechnologie","de":"alles, was mit Computern, Software und Datenverarbeitung zu tun hat","alts":[]},{"t":"N","art":["die"],"w":"Kenntnis","pl":"Kenntnisse","sg":false,"plOnly":false,"note":"","de":"das Wissen über etwas, das man gelernt hat","alts":[]},{"t":"N","art":["der"],"w":"Mitarbeiter","pl":"Mitarbeiter","sg":false,"plOnly":false,"note":"","de":"eine Person, die in einer Firma arbeitet (männlich)","alts":[]},{"t":"N","art":["die"],"w":"Mitarbeiterin","pl":"Mitarbeiterinnen","sg":false,"plOnly":false,"note":"","de":"eine Person, die in einer Firma arbeitet (weiblich)","alts":[]},{"t":"N","art":["das"],"w":"Organisationstalent","pl":null,"sg":true,"plOnly":false,"note":"","de":"die besondere Fähigkeit, Dinge gut zu planen und zu ordnen","alts":[]},{"t":"N","art":["die"],"w":"Telefonanlage","pl":"Telefonanlagen","sg":false,"plOnly":false,"note":"","de":"das technische System, mit dem in einer Firma telefoniert wird","alts":[]},{"t":"N","art":["das"],"w":"Training","pl":"Trainings","sg":false,"plOnly":false,"note":"","de":"eine Übung oder Schulung, um etwas zu lernen oder zu verbessern","alts":[]},{"t":"N","art":["die"],"w":"Umgangsformen","pl":"Umgangsformen","sg":false,"plOnly":true,"note":"","de":"das höfliche, gute Benehmen im Kontakt mit anderen Menschen","alts":[]},{"t":"N","art":["das"],"w":"Tochterunternehmen","pl":"Tochterunternehmen","sg":false,"plOnly":false,"note":"","de":"eine Firma, die zu einem größeren Unternehmen gehört","alts":[]},{"t":"N","art":["die"],"w":"Voraussetzung","pl":"Voraussetzungen","sg":false,"plOnly":false,"note":"","de":"etwas, das man unbedingt braucht oder haben muss, damit etwas möglich ist","alts":[]},{"t":"N","art":["die"],"w":"Zentrale","pl":null,"sg":true,"plOnly":false,"note":"","de":"der Hauptsitz, von dem aus ein Unternehmen gesteuert wird","alts":[]},{"t":"W","book":"Sonstiges","ans":["Sonstiges"],"irr":false,"de":"andere Dinge, die nicht zu den genannten Punkten gehören"},{"t":"V","book":"bedienen","ans":["bedienen"],"irr":false,"de":"ein Gerät benutzen und steuern; auch: Kunden helfen"},{"t":"V","book":"sich befinden* in (+ Dat.)","ans":["sich befinden"],"irr":true,"de":"an einem Ort sein"},{"t":"V","book":"begrüßen","ans":["begrüßen"],"irr":false,"de":"jemanden beim Treffen willkommen heißen, z. B. mit „Guten Tag“"},{"t":"V","book":"gründen","ans":["gründen"],"irr":false,"de":"etwas Neues (z. B. eine Firma) ins Leben rufen"},{"t":"V","book":"verbessern","ans":["verbessern"],"irr":false,"de":"etwas besser machen"},{"t":"A","book":"geduldig","ans":["geduldig"],"irr":false,"de":"ruhig warten können, ohne nervös zu werden"},{"t":"A","book":"gepflegt","ans":["gepflegt"],"irr":false,"de":"sauber und ordentlich im Aussehen"},{"t":"A","book":"hilfsbereit","ans":["hilfsbereit"],"irr":false,"de":"gern bereit, anderen zu helfen"},{"t":"A","book":"international","ans":["international"],"irr":false,"de":"mehrere Länder betreffend, zwischen Ländern"},{"t":"A","book":"tätig","ans":["tätig"],"irr":false,"de":"beruflich arbeitend, beschäftigt (z. B. „bei einer Bank tätig sein“)"},{"t":"A","book":"weltweit","ans":["weltweit"],"irr":false,"de":"auf der ganzen Welt"}]},{"page":"S. 11","title":"A Kunden begrüßen","words":[{"t":"N","art":["die"],"w":"AG","pl":null,"sg":false,"plOnly":false,"note":"= die Aktiengesellschaft, -en","de":"eine große Unternehmensform; das Kapital ist in Aktien aufgeteilt","alts":["Aktiengesellschaft"]},{"t":"N","art":["die"],"w":"Anreise","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Fahrt oder Reise zu einem Ziel","alts":[]},{"t":"N","art":["die"],"w":"Besprechung","pl":"Besprechungen","sg":false,"plOnly":false,"note":"","de":"ein Treffen, bei dem man über ein Thema spricht","alts":[]},{"t":"N","art":["der"],"w":"Flug","pl":"Flüge","sg":false,"plOnly":false,"note":"","de":"die Reise mit dem Flugzeug","alts":[]},{"t":"N","art":["die"],"w":"Heimreise","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Reise zurück nach Hause","alts":[]},{"t":"N","art":["der"],"w":"Neukunde","pl":"Neukunden","sg":false,"plOnly":false,"note":"","de":"ein Kunde, der zum ersten Mal bei einer Firma kauft (männlich)","alts":[]},{"t":"N","art":["die"],"w":"Neukundin","pl":"Neukundinnen","sg":false,"plOnly":false,"note":"","de":"eine Kundin, die zum ersten Mal bei einer Firma kauft (weiblich)","alts":[]},{"t":"V","book":"anreisen","ans":["anreisen"],"irr":false,"de":"an einen Ort reisen, ankommen"},{"t":"V","book":"Bescheid sagen","ans":["Bescheid sagen"],"irr":false,"de":"jemanden über etwas informieren"},{"t":"V","book":"eintreffen*","ans":["eintreffen"],"irr":true,"de":"ankommen (formell)"},{"t":"V","book":"informieren","ans":["informieren"],"irr":false,"de":"jemandem etwas mitteilen, Auskunft geben"},{"t":"V","book":"verlaufen*","ans":["verlaufen"],"irr":true,"de":"auf eine bestimmte Weise geschehen (z. B. „Das Treffen verlief gut.“)"},{"t":"A","book":"potenziell","ans":["potenziell"],"irr":false,"de":"möglich, in Zukunft denkbar"},{"t":"A","book":"reibungslos","ans":["reibungslos"],"irr":false,"de":"ohne Probleme oder Störungen"}]},{"page":"S. 12","title":"B Unternehmensstrukturen verstehen, über Aufgaben sprechen","words":[{"t":"N","art":["die"],"w":"Abteilung","pl":"Abteilungen","sg":false,"plOnly":false,"note":"","de":"ein Teil einer Firma mit bestimmten Aufgaben","alts":[]},{"t":"N","art":["das"],"w":"Betriebsklima","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Stimmung und Atmosphäre unter den Mitarbeitern in einer Firma","alts":[]},{"t":"N","art":["der"],"w":"Einkauf","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Abteilung, die Waren und Material für die Firma kauft","alts":[]},{"t":"N","art":["die"],"w":"Entwicklung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Abteilung, die neue Produkte plant und erfindet","alts":[]},{"t":"N","art":["die"],"w":"Finanzen","pl":"Finanzen","sg":false,"plOnly":true,"note":"","de":"das Geld und die Geldangelegenheiten einer Firma oder Person","alts":[]},{"t":"N","art":["die"],"w":"Geschäftsleitung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Personen, die eine Firma führen","alts":[]},{"t":"N","art":["die"],"w":"Herstellung","pl":null,"sg":true,"plOnly":false,"note":"","de":"das Produzieren von Waren","alts":[]},{"t":"N","art":["das"],"w":"Marketing","pl":null,"sg":true,"plOnly":false,"note":"","de":"alle Maßnahmen, um Produkte bekannt zu machen und zu verkaufen","alts":[]},{"t":"N","art":["das"],"w":"Organigramm","pl":"Organigramme","sg":false,"plOnly":false,"note":"","de":"eine Grafik, die den Aufbau einer Firma zeigt","alts":[]},{"t":"N","art":["das"],"w":"Personal","pl":null,"sg":true,"plOnly":false,"note":"","de":"alle Mitarbeiter einer Firma","alts":[]},{"t":"N","art":["die"],"w":"Personalabteilung","pl":"Personalabteilungen","sg":false,"plOnly":false,"note":"","de":"die Abteilung, die sich um die Mitarbeiter kümmert (Einstellung, Verträge)","alts":[]},{"t":"N","art":["die"],"w":"Produktion","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Herstellung von Waren; auch: die Abteilung dafür","alts":[]},{"t":"N","art":["der"],"w":"Rohstoff","pl":"Rohstoffe","sg":false,"plOnly":false,"note":"","de":"ein Material aus der Natur, aus dem man Produkte herstellt (z. B. Holz, Öl)","alts":[]},{"t":"N","art":["die"],"w":"Struktur","pl":"Strukturen","sg":false,"plOnly":false,"note":"","de":"der Aufbau, die Ordnung von etwas","alts":[]},{"t":"N","art":["das"],"w":"Unternehmen","pl":"Unternehmen","sg":false,"plOnly":false,"note":"","de":"eine Firma, ein Betrieb","alts":[]},{"t":"N","art":["der"],"w":"Vertrieb","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Abteilung, die die Produkte verkauft","alts":[]},{"t":"N","art":["die"],"w":"Werbekampagne","pl":"Werbekampagnen","sg":false,"plOnly":false,"note":"","de":"eine geplante Reihe von Werbeaktionen für ein Produkt","alts":[]},{"t":"N","art":["der"],"w":"Zulieferer","pl":"Zulieferer","sg":false,"plOnly":false,"note":"","de":"eine Firma, die Teile oder Material an eine andere Firma liefert","alts":[]},{"t":"V","book":"achten auf (+ Akk.)","ans":["achten auf"],"irr":false,"de":"aufmerksam sein, auf etwas aufpassen"},{"t":"V","book":"aufbauen","ans":["aufbauen"],"irr":false,"de":"etwas Schritt für Schritt entstehen lassen"},{"t":"V","book":"benötigen","ans":["benötigen"],"irr":false,"de":"brauchen"},{"t":"V","book":"sich beschäftigen mit (+ Dat.)","ans":["sich beschäftigen mit"],"irr":false,"de":"sich mit einer Sache befassen, an etwas arbeiten"},{"t":"V","book":"einstellen","ans":["einstellen"],"irr":false,"de":"jemandem eine Arbeitsstelle geben"},{"t":"V","book":"entwickeln","ans":["entwickeln"],"irr":false,"de":"etwas Neues planen und schaffen"},{"t":"V","book":"kennzeichnen","ans":["kennzeichnen"],"irr":false,"de":"etwas mit einem Zeichen markieren"},{"t":"V","book":"organisieren","ans":["organisieren"],"irr":false,"de":"etwas planen und vorbereiten"},{"t":"V","book":"prüfen","ans":["prüfen"],"irr":false,"de":"kontrollieren, ob etwas richtig ist"},{"t":"V","book":"verhandeln mit (+ Dat.)","ans":["verhandeln mit"],"irr":false,"de":"mit jemandem über Bedingungen sprechen, um sich zu einigen"},{"t":"V","book":"weiterleiten","ans":["weiterleiten"],"irr":false,"de":"etwas an eine andere Person schicken"},{"t":"V","book":"zusammenarbeiten mit (+ Dat.)","ans":["zusammenarbeiten mit"],"irr":false,"de":"gemeinsam mit anderen an etwas arbeiten"},{"t":"A","book":"einwandfrei","ans":["einwandfrei"],"irr":false,"de":"ohne Fehler, perfekt"},{"t":"A","book":"verantwortlich für (+ Akk.)","ans":["verantwortlich"],"irr":false,"de":"die Pflicht haben, sich um etwas zu kümmern"},{"t":"A","book":"zuständig für (+ Akk.)","ans":["zuständig"],"irr":false,"de":"für eine bestimmte Aufgabe verantwortlich sein"},{"t":"A","book":"kaufmännisch","ans":["kaufmännisch"],"irr":false,"de":"den Handel und die Verwaltung einer Firma betreffend"},{"t":"W","book":"unter anderem","ans":["unter anderem"],"irr":false,"de":"neben anderen Dingen (Abk.: u. a.)"}]},{"page":"S. 13","title":"C seinen Beruf vorstellen","words":[{"t":"N","art":["die"],"w":"Arbeitskraft","pl":"Arbeitskräfte","sg":false,"plOnly":false,"note":"","de":"eine Person, die arbeitet; ein Arbeiter","alts":[]},{"t":"N","art":["die"],"w":"Berufsakademie","pl":"Berufsakademien","sg":false,"plOnly":false,"note":"","de":"eine Hochschule, an der Studium und Arbeit im Betrieb verbunden sind","alts":[]},{"t":"N","art":["der"],"w":"Betriebswirt","pl":"Betriebswirte","sg":false,"plOnly":false,"note":"","de":"eine Person, die Betriebswirtschaft studiert hat (männlich)","alts":[]},{"t":"N","art":["die"],"w":"Betriebswirtin","pl":"Betriebswirtinnen","sg":false,"plOnly":false,"note":"","de":"eine Person, die Betriebswirtschaft studiert hat (weiblich)","alts":[]},{"t":"N","art":["die"],"w":"Buchhaltung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Abteilung, die alle Einnahmen und Ausgaben aufschreibt","alts":[]},{"t":"N","art":["der"],"w":"Finanzbuchhalter","pl":"Finanzbuchhalter","sg":false,"plOnly":false,"note":"","de":"eine Person, die die Finanzen einer Firma dokumentiert (männlich)","alts":[]},{"t":"N","art":["die"],"w":"Finanzbuchhalterin","pl":"Finanzbuchhalterinnen","sg":false,"plOnly":false,"note":"","de":"eine Person, die die Finanzen einer Firma dokumentiert (weiblich)","alts":[]},{"t":"N","art":["der"],"w":"Konzern","pl":"Konzerne","sg":false,"plOnly":false,"note":"","de":"ein sehr großes Unternehmen, das aus mehreren Firmen besteht","alts":[]},{"t":"N","art":["der"],"w":"Monatsabschluss","pl":"Monatsabschlüsse","sg":false,"plOnly":false,"note":"auch: der Jahresabschluss","de":"die Abrechnung aller Zahlen am Ende eines Monats (bzw. Jahres)","alts":["Jahresabschluss"]},{"t":"N","art":["der"],"w":"Nachteil","pl":"Nachteile","sg":false,"plOnly":false,"note":"","de":"eine negative Seite einer Sache","alts":[]},{"t":"N","art":["die"],"w":"Phase","pl":"Phasen","sg":false,"plOnly":false,"note":"","de":"ein Abschnitt in einer Entwicklung","alts":[]},{"t":"N","art":["die"],"w":"Praxis","pl":null,"sg":true,"plOnly":false,"note":"","de":"die praktische Arbeit, die Anwendung von Wissen","alts":[]},{"t":"N","art":["der","die"],"w":"Studierende","pl":"Studierenden","sg":false,"plOnly":false,"note":"","de":"eine Person, die an einer Hochschule studiert","alts":[]},{"t":"N","art":["die"],"w":"Theorie","pl":null,"sg":true,"plOnly":false,"note":"","de":"das Wissen aus Büchern, im Gegensatz zur Praxis","alts":[]},{"t":"N","art":["der"],"w":"Vorteil","pl":"Vorteile","sg":false,"plOnly":false,"note":"","de":"eine positive Seite einer Sache","alts":[]},{"t":"V","book":"sich abwechseln","ans":["sich abwechseln"],"irr":false,"de":"etwas nacheinander machen, mal der eine, mal der andere"},{"t":"V","book":"erstellen","ans":["erstellen"],"irr":false,"de":"etwas machen, anfertigen (z. B. einen Plan)"},{"t":"V","book":"in Rente gehen*","ans":["in Rente gehen"],"irr":true,"de":"wegen des Alters aufhören zu arbeiten"},{"t":"V","book":"rechnen","ans":["rechnen"],"irr":false,"de":"mit Zahlen arbeiten"},{"t":"A","book":"akademisch","ans":["akademisch"],"irr":false,"de":"die Universität oder Hochschule betreffend"},{"t":"A","book":"gemeinsam","ans":["gemeinsam"],"irr":false,"de":"zusammen"}]},{"page":"S. 14","title":"D Medienberichte über Ausbildung verstehen","words":[{"t":"N","art":["das"],"w":"Arbeitsleben","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Zeit im Leben, in der man arbeitet","alts":[]},{"t":"N","art":["der"],"w":"Ausbildungsberuf","pl":"Ausbildungsberufe","sg":false,"plOnly":false,"note":"","de":"ein Beruf, den man durch eine Ausbildung lernt","alts":[]},{"t":"N","art":["der","die"],"w":"Auszubildende","pl":"Auszubildenden","sg":false,"plOnly":false,"note":"","de":"eine Person, die eine Ausbildung macht","alts":[]},{"t":"N","art":["der","die"],"w":"Azubi","pl":"Azubis","sg":false,"plOnly":false,"note":"","de":"kurz für: Auszubildende/r","alts":[]},{"t":"N","art":["der"],"w":"Berufseinstieg","pl":null,"sg":true,"plOnly":false,"note":"","de":"der Anfang im Berufsleben","alts":[]},{"t":"N","art":["die"],"w":"Berufsschule","pl":"Berufsschulen","sg":false,"plOnly":false,"note":"","de":"eine Schule, die Azubis neben der Arbeit im Betrieb besuchen","alts":[]},{"t":"N","art":["der"],"w":"Schulabschluss","pl":"Schulabschlüsse","sg":false,"plOnly":false,"note":"","de":"das Zeugnis am Ende der Schulzeit","alts":[]},{"t":"V","book":"erbringen*","ans":["erbringen"],"irr":true,"de":"leisten, schaffen (z. B. eine Leistung erbringen)"},{"t":"A","book":"dual","ans":["dual"],"irr":false,"de":"aus zwei Teilen bestehend (z. B. Ausbildung in Betrieb und Schule)"}]}]},{"id":2,"sections":[{"page":"S. 16","title":"Sorin Mateis' erster Arbeitstag","words":[{"t":"N","art":["das"],"w":"Arbeitsklima","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Stimmung bei der Arbeit","alts":[]},{"t":"N","art":["der"],"w":"Arbeitstag","pl":"Arbeitstage","sg":false,"plOnly":false,"note":"","de":"der Tag, an dem man arbeitet","alts":[]},{"t":"N","art":["das"],"w":"Bürogebäude","pl":"Bürogebäude","sg":false,"plOnly":false,"note":"","de":"ein Haus mit Büros","alts":[]},{"t":"N","art":["der"],"w":"Eindruck","pl":"Eindrücke","sg":false,"plOnly":false,"note":"","de":"das Bild, das man von jemandem oder etwas bekommt","alts":[]},{"t":"N","art":["der"],"w":"Rundgang","pl":"Rundgänge","sg":false,"plOnly":false,"note":"","de":"ein Gang durch ein Gebäude, um alles zu zeigen","alts":[]},{"t":"N","art":["der"],"w":"Zeitdruck","pl":null,"sg":true,"plOnly":false,"note":"","de":"das Gefühl, zu wenig Zeit für etwas zu haben","alts":[]},{"t":"W","book":"Personelles (Sg.)","ans":["Personelles"],"irr":false,"de":"Themen, die das Personal betreffen"},{"t":"V","book":"eine Stelle antreten*","ans":["eine Stelle antreten"],"irr":true,"de":"eine neue Arbeit beginnen"},{"t":"V","book":"einen guten/schlechten Eindruck machen bei (+ Dat.)","ans":["einen guten Eindruck machen","einen schlechten Eindruck machen"],"irr":false,"de":"bei jemandem positiv bzw. negativ wirken"},{"t":"A","book":"(gut/schlecht) gekleidet","ans":["gekleidet"],"irr":false,"de":"angezogen, mit bestimmter Kleidung"},{"t":"W","book":"bis auf Weiteres","ans":["bis auf Weiteres"],"irr":false,"de":"ab jetzt, bis sich etwas ändert"}]},{"page":"S. 17","title":"A Ratschläge verstehen und geben","words":[{"t":"N","art":["der"],"w":"Abteilungsleiter","pl":"Abteilungsleiter","sg":false,"plOnly":false,"note":"","de":"der Chef einer Abteilung (männlich)","alts":[]},{"t":"N","art":["die"],"w":"Abteilungsleiterin","pl":"Abteilungsleiterinnen","sg":false,"plOnly":false,"note":"","de":"die Chefin einer Abteilung (weiblich)","alts":[]},{"t":"N","art":["der"],"w":"Ansprechpartner","pl":"Ansprechpartner","sg":false,"plOnly":false,"note":"","de":"die Person, an die man sich bei Fragen wendet (männlich)","alts":[]},{"t":"N","art":["die"],"w":"Ansprechpartnerin","pl":"Ansprechpartnerinnen","sg":false,"plOnly":false,"note":"","de":"die Person, an die man sich bei Fragen wendet (weiblich)","alts":[]},{"t":"N","art":["der"],"w":"Arbeitgeber","pl":"Arbeitgeber","sg":false,"plOnly":false,"note":"","de":"eine Person oder Firma, die Mitarbeiter beschäftigt (männlich)","alts":[]},{"t":"N","art":["die"],"w":"Arbeitgeberin","pl":"Arbeitgeberinnen","sg":false,"plOnly":false,"note":"","de":"eine Person, die Mitarbeiter beschäftigt (weiblich)","alts":[]},{"t":"N","art":["der"],"w":"Arbeitnehmer","pl":"Arbeitnehmer","sg":false,"plOnly":false,"note":"","de":"eine Person, die gegen Lohn für einen Arbeitgeber arbeitet (männlich)","alts":[]},{"t":"N","art":["die"],"w":"Arbeitnehmerin","pl":"Arbeitnehmerinnen","sg":false,"plOnly":false,"note":"","de":"eine Person, die gegen Lohn für einen Arbeitgeber arbeitet (weiblich)","alts":[]},{"t":"N","art":["die"],"w":"Arbeitskleidung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Kleidung, die man bei der Arbeit trägt","alts":[]},{"t":"N","art":["das"],"w":"Arbeitsverhältnis","pl":"Arbeitsverhältnisse","sg":false,"plOnly":false,"note":"","de":"die vertragliche Beziehung zwischen Arbeitgeber und Arbeitnehmer","alts":[]},{"t":"N","art":["die"],"w":"Arbeitszeit","pl":"Arbeitszeiten","sg":false,"plOnly":false,"note":"","de":"die Zeit, in der man arbeitet","alts":[]},{"t":"N","art":["die"],"w":"Betriebsvereinbarung","pl":"Betriebsvereinbarungen","sg":false,"plOnly":false,"note":"","de":"ein Vertrag zwischen Firmenleitung und Betriebsrat","alts":[]},{"t":"N","art":["die"],"w":"Formalität","pl":"Formalitäten","sg":false,"plOnly":false,"note":"","de":"ein offizieller Schritt, der nach Regeln erledigt werden muss","alts":[]},{"t":"N","art":["das"],"w":"Führungszeugnis","pl":"Führungszeugnisse","sg":false,"plOnly":false,"note":"","de":"ein amtliches Dokument, das zeigt, ob man vorbestraft ist","alts":[]},{"t":"N","art":["die"],"w":"Gleitzeit","pl":null,"sg":true,"plOnly":false,"note":"","de":"ein Arbeitszeitmodell, bei dem man Beginn und Ende selbst wählt","alts":[]},{"t":"N","art":["die"],"w":"Hierarchie","pl":"Hierarchien","sg":false,"plOnly":false,"note":"","de":"die Rangordnung, wer über wem steht","alts":[]},{"t":"N","art":["die"],"w":"Kernarbeitszeit","pl":"Kernarbeitszeiten","sg":false,"plOnly":false,"note":"meist Sg.","de":"die Zeit, in der bei Gleitzeit alle anwesend sein müssen","alts":[]},{"t":"N","art":["der"],"w":"Kommunikationsstil","pl":"Kommunikationsstile","sg":false,"plOnly":false,"note":"","de":"die Art und Weise, wie jemand mit anderen spricht","alts":[]},{"t":"N","art":["die"],"w":"Kopie","pl":"Kopien","sg":false,"plOnly":false,"note":"","de":"eine Abschrift oder ein Duplikat eines Dokuments","alts":[]},{"t":"N","art":["die"],"w":"Krankenversicherungskarte","pl":"Krankenversicherungskarten","sg":false,"plOnly":false,"note":"","de":"die Karte, die man beim Arzt zeigt","alts":[]},{"t":"N","art":["die"],"w":"Mittagspause","pl":"Mittagspausen","sg":false,"plOnly":false,"note":"","de":"die Pause am Mittag","alts":[]},{"t":"N","art":["die"],"w":"Motivation","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Lust und der Antrieb, etwas zu tun","alts":[]},{"t":"N","art":["die"],"w":"Pausenregelung","pl":"Pausenregelungen","sg":false,"plOnly":false,"note":"","de":"die Regeln dafür, wann und wie lange man Pause macht","alts":[]},{"t":"N","art":["die"],"w":"Pflicht","pl":"Pflichten","sg":false,"plOnly":false,"note":"","de":"etwas, das man tun muss","alts":[]},{"t":"N","art":["der"],"w":"Ratschlag","pl":"Ratschläge","sg":false,"plOnly":false,"note":"auch: der Rat","de":"ein Tipp, eine Empfehlung","alts":["Rat"]},{"t":"N","art":["das"],"w":"Recht","pl":"Rechte","sg":false,"plOnly":false,"note":"","de":"etwas, das man tun darf oder bekommen kann","alts":[]},{"t":"N","art":["die"],"w":"Regelung","pl":"Regelungen","sg":false,"plOnly":false,"note":"","de":"eine Vorschrift, eine Regel","alts":[]},{"t":"N","art":["der"],"w":"Sozialversicherungsausweis","pl":"Sozialversicherungsausweise","sg":false,"plOnly":false,"note":"","de":"ein Dokument mit der Sozialversicherungsnummer","alts":[]},{"t":"N","art":["die"],"w":"Spielregel","pl":"Spielregeln","sg":false,"plOnly":false,"note":"","de":"eine Regel, die in einer Gruppe gilt (wie bei einem Spiel)","alts":[]},{"t":"N","art":["die"],"w":"Steueridentifikationsnummer","pl":"Steueridentifikationsnummern","sg":false,"plOnly":false,"note":"","de":"eine persönliche Nummer für die Steuer","alts":[]},{"t":"N","art":["der"],"w":"Tarifvertrag","pl":"Tarifverträge","sg":false,"plOnly":false,"note":"","de":"ein Vertrag zwischen Gewerkschaft und Arbeitgebern über Löhne","alts":[]},{"t":"N","art":["die"],"w":"Überstunde","pl":"Überstunden","sg":false,"plOnly":false,"note":"","de":"eine Stunde, die man über die normale Arbeitszeit hinaus arbeitet","alts":[]},{"t":"N","art":["die"],"w":"Unterlagen","pl":"Unterlagen","sg":false,"plOnly":true,"note":"meist Pl.","de":"Dokumente und Papiere","alts":[]},{"t":"N","art":["die"],"w":"Verwaltung","pl":"Verwaltungen","sg":false,"plOnly":false,"note":"meist Sg.","de":"die Abteilung, die sich um Organisation und Büroarbeit kümmert","alts":[]},{"t":"N","art":["der","die"],"w":"Vorgesetzte","pl":"Vorgesetzten","sg":false,"plOnly":false,"note":"","de":"eine Person, die anderen bei der Arbeit Anweisungen gibt; der Chef","alts":[]},{"t":"V","book":"ankommen* auf (+ Akk.)","ans":["ankommen auf"],"irr":true,"de":"wichtig sein, von etwas abhängen („Es kommt auf … an.“)"},{"t":"V","book":"sich anpassen (+ Dat.)/an (+ Akk.)","ans":["sich anpassen"],"irr":false,"de":"sich so verändern, dass man zu etwas passt"},{"t":"V","book":"beantworten","ans":["beantworten"],"irr":false,"de":"auf eine Frage eine Antwort geben"},{"t":"V","book":"beobachten","ans":["beobachten"],"irr":false,"de":"genau hinschauen"},{"t":"V","book":"berücksichtigen","ans":["berücksichtigen"],"irr":false,"de":"an etwas denken und es beachten"},{"t":"V","book":"bestehen* (das Arbeitsverhältnis besteht seit …)","ans":["bestehen"],"irr":true,"de":"existieren, vorhanden sein"},{"t":"V","book":"erwarten","ans":["erwarten"],"irr":false,"de":"denken, dass etwas passieren wird; etwas verlangen"},{"t":"V","book":"einen Rat(schlag) geben* (+ Dat.)","ans":["einen Rat geben","einen Ratschlag geben"],"irr":true,"de":"jemandem einen Tipp geben"},{"t":"V","book":"genehmigen","ans":["genehmigen"],"irr":false,"de":"offiziell erlauben"},{"t":"V","book":"sich halten* an (+ Akk.)","ans":["sich halten an"],"irr":true,"de":"eine Regel befolgen"},{"t":"V","book":"Augen und Ohren offen halten*","ans":["Augen und Ohren offen halten"],"irr":true,"de":"aufmerksam sein und alles genau wahrnehmen"},{"t":"V","book":"nachfragen wegen (+ Gen./bei + Dat.)","ans":["nachfragen"],"irr":false,"de":"noch einmal fragen, um mehr zu erfahren"},{"t":"V","book":"regeln","ans":["regeln"],"irr":false,"de":"etwas ordnen, organisieren oder klären"},{"t":"V","book":"umgehen* mit (+ Dat.)/miteinander","ans":["umgehen mit"],"irr":true,"de":"sich gegenüber jemandem auf bestimmte Weise verhalten"},{"t":"V","book":"zugehen* auf (+ Akk.)","ans":["zugehen auf"],"irr":true,"de":"zu jemandem hingehen und Kontakt aufnehmen"},{"t":"A","book":"interessiert","ans":["interessiert"],"irr":false,"de":"neugierig, mit Interesse"},{"t":"A","book":"sachlich","ans":["sachlich"],"irr":false,"de":"neutral, ohne Gefühle, auf die Fakten bezogen"},{"t":"A","book":"verbindlich","ans":["verbindlich"],"irr":false,"de":"so, dass man sich daran halten muss"}]},{"page":"S. 18","title":"B Informationen zum ersten Arbeitstag verstehen","words":[{"t":"N","art":["der"],"w":"Ablauf","pl":"Abläufe","sg":false,"plOnly":false,"note":"","de":"die Reihenfolge, in der etwas passiert","alts":[]},{"t":"N","art":["die"],"w":"Anweisung","pl":"Anweisungen","sg":false,"plOnly":false,"note":"","de":"eine Aufforderung, etwas auf bestimmte Weise zu tun","alts":[]},{"t":"N","art":["das"],"w":"Notwendigste","pl":null,"sg":true,"plOnly":false,"note":"","de":"das, was man unbedingt braucht","alts":[]},{"t":"N","art":["die"],"w":"Regel","pl":"Regeln","sg":false,"plOnly":false,"note":"in der Regel","de":"eine Vorschrift; „in der Regel“ = normalerweise","alts":[]},{"t":"V","book":"besprechen*","ans":["besprechen"],"irr":true,"de":"über etwas sprechen"},{"t":"V","book":"unterstützen","ans":["unterstützen"],"irr":false,"de":"helfen"},{"t":"A","book":"frühzeitig","ans":["frühzeitig"],"irr":false,"de":"früh genug, rechtzeitig"},{"t":"A","book":"zeitlich","ans":["zeitlich"],"irr":false,"de":"die Zeit betreffend"}]}]},{"id":3,"sections":[{"page":"S. 22","title":"Maria Carreras bewirbt sich um eine neue Stelle","words":[{"t":"N","art":["der"],"w":"Lebenslauf","pl":null,"sg":true,"plOnly":false,"note":"","de":"ein Text mit den wichtigsten Stationen des eigenen Lebens für eine Bewerbung","alts":[]},{"t":"N","art":["die"],"w":"Daten","pl":"Daten","sg":false,"plOnly":true,"note":"hier: Pl.","de":"Informationen, Angaben","alts":[]},{"t":"N","art":["das"],"w":"Geburtsdatum","pl":"Geburtsdaten","sg":false,"plOnly":false,"note":"","de":"der Tag, an dem man geboren wurde","alts":[]},{"t":"N","art":["der"],"w":"Geburtsort","pl":"Geburtsorte","sg":false,"plOnly":false,"note":"","de":"der Ort, an dem man geboren wurde","alts":[]},{"t":"N","art":["die"],"w":"Staatsangehörigkeit","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Zugehörigkeit zu einem Staat","alts":[]},{"t":"N","art":["die"],"w":"Schulbildung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Bildung, die man in der Schule bekommen hat","alts":[]},{"t":"N","art":["die"],"w":"Ausbildung","pl":null,"sg":true,"plOnly":false,"note":"","de":"das Lernen eines Berufs","alts":[]},{"t":"N","art":["der"],"w":"Abschluss","pl":"Abschlüsse","sg":false,"plOnly":false,"note":"","de":"das erfolgreiche Ende einer Ausbildung oder eines Studiums; das Zeugnis","alts":[]},{"t":"N","art":["die"],"w":"Berufserfahrung","pl":"Berufserfahrungen","sg":false,"plOnly":false,"note":"","de":"die Erfahrung, die man bei der Arbeit gesammelt hat","alts":[]},{"t":"N","art":["die"],"w":"Sprachkenntnis","pl":"Sprachkenntnisse","sg":false,"plOnly":false,"note":"meist Pl.","de":"das Wissen, wie gut man eine Sprache kann","alts":[]},{"t":"N","art":["die"],"w":"Muttersprache","pl":"Muttersprachen","sg":false,"plOnly":false,"note":"","de":"die erste Sprache, die man als Kind lernt","alts":[]},{"t":"N","art":["die"],"w":"Fortbildung","pl":"Fortbildungen","sg":false,"plOnly":false,"note":"","de":"ein Kurs, um im Beruf weiterzulernen","alts":[]},{"t":"N","art":["die"],"w":"Verkaufsabrechnung","pl":"Verkaufsabrechnungen","sg":false,"plOnly":false,"note":"","de":"die Berechnung aller Verkäufe und Einnahmen","alts":[]},{"t":"N","art":["das"],"w":"Bildungszentrum","pl":"Bildungszentren","sg":false,"plOnly":false,"note":"","de":"ein Ort, an dem Kurse und Weiterbildungen stattfinden","alts":[]},{"t":"N","art":["die"],"w":"Warenkunde","pl":null,"sg":true,"plOnly":false,"note":"","de":"das Wissen über Produkte und ihre Eigenschaften","alts":[]},{"t":"N","art":["die"],"w":"Qualifizierung","pl":null,"sg":true,"plOnly":false,"note":"","de":"eine Weiterbildung, durch die man neue Fähigkeiten bekommt","alts":[]},{"t":"N","art":["das"],"w":"Personalbüro","pl":"Personalbüros","sg":false,"plOnly":false,"note":"","de":"das Büro der Personalabteilung","alts":[]},{"t":"N","art":["das"],"w":"Anschreiben","pl":"Anschreiben","sg":false,"plOnly":false,"note":"auch: das Bewerbungsanschreiben","de":"der Brief, den man mit einer Bewerbung schickt","alts":["Bewerbungsanschreiben"]},{"t":"N","art":["das"],"w":"Telefonat","pl":"Telefonate","sg":false,"plOnly":false,"note":"","de":"ein Telefongespräch","alts":[]},{"t":"N","art":["der","die"],"w":"Bekannte","pl":"Bekannten","sg":false,"plOnly":false,"note":"","de":"eine Person, die man kennt, aber die kein enger Freund ist","alts":[]},{"t":"N","art":["das"],"w":"Vorstellungsgespräch","pl":"Vorstellungsgespräche","sg":false,"plOnly":false,"note":"","de":"ein Gespräch mit einer Firma, bei dem man sich für eine Stelle vorstellt","alts":[]},{"t":"N","art":["die"],"w":"Bescheinigung","pl":"Bescheinigungen","sg":false,"plOnly":false,"note":"","de":"ein Dokument, das etwas offiziell bestätigt","alts":[]},{"t":"N","art":["der"],"w":"Discounter","pl":"Discounter","sg":false,"plOnly":false,"note":"","de":"ein Geschäft mit sehr günstigen Preisen","alts":[]},{"t":"N","art":["die"],"w":"Mappe","pl":"Mappen","sg":false,"plOnly":false,"note":"auch: die Bewerbungsmappe","de":"eine Hülle für Dokumente; alle Bewerbungsunterlagen zusammen","alts":["Bewerbungsmappe"]},{"t":"W","book":"Bio-","ans":["Bio"],"irr":false,"de":"Vorsilbe für Produkte aus ökologischer (natürlicher) Herstellung"},{"t":"V","book":"sich bewerben* (um + Akk.)","ans":["sich bewerben"],"irr":true,"de":"sich um eine Stelle bemühen, eine Bewerbung schicken"},{"t":"V","book":"(im Internet) recherchieren","ans":["recherchieren"],"irr":false,"de":"nach Informationen suchen"},{"t":"A","book":"persönlich","ans":["persönlich"],"irr":false,"de":"selbst, die eigene Person betreffend"},{"t":"A","book":"mündlich","ans":["mündlich"],"irr":false,"de":"gesprochen, nicht geschrieben"},{"t":"A","book":"schriftlich","ans":["schriftlich"],"irr":false,"de":"geschrieben, auf Papier"},{"t":"A","book":"speziell","ans":["speziell"],"irr":false,"de":"besonders, für einen bestimmten Zweck"},{"t":"A","book":"beruflich","ans":["beruflich"],"irr":false,"de":"den Beruf betreffend"}]},{"page":"S. 23","title":"A einen Lebenslauf verfassen","words":[{"t":"N","art":["die"],"w":"Abschlussnote","pl":"Abschlussnoten","sg":false,"plOnly":false,"note":"","de":"die Note auf dem Abschlusszeugnis","alts":[]},{"t":"N","art":["die"],"w":"Anforderung","pl":"Anforderungen","sg":false,"plOnly":false,"note":"an + Akk.","de":"das, was von jemandem verlangt wird","alts":[]},{"t":"N","art":["die"],"w":"Berufsausbildung","pl":"Berufsausbildungen","sg":false,"plOnly":false,"note":"","de":"eine Ausbildung für einen Beruf","alts":[]},{"t":"N","art":["die"],"w":"Berufserfahrung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Erfahrung, die man bei der Arbeit gesammelt hat","alts":[]},{"t":"N","art":["das"],"w":"Bewerbungsfoto","pl":"Bewerbungsfotos","sg":false,"plOnly":false,"note":"","de":"ein Foto für den Lebenslauf","alts":[]},{"t":"N","art":["das"],"w":"Bewerbungsgespräch","pl":"Bewerbungsgespräche","sg":false,"plOnly":false,"note":"","de":"ein Vorstellungsgespräch","alts":[]},{"t":"N","art":["das"],"w":"Geburtsdatum","pl":"Geburtsdaten","sg":false,"plOnly":false,"note":"","de":"der Tag, an dem man geboren wurde","alts":[]},{"t":"N","art":["die"],"w":"Grundkenntnisse","pl":"Grundkenntnisse","sg":false,"plOnly":true,"note":"","de":"einfaches Basiswissen","alts":[]},{"t":"N","art":["die"],"w":"Note","pl":"Noten","sg":false,"plOnly":false,"note":"","de":"eine Bewertung in Zahlen, z. B. 1 bis 6","alts":[]},{"t":"N","art":["der"],"w":"Personaler","pl":"Personaler","sg":false,"plOnly":false,"note":"","de":"ein Mitarbeiter in der Personalabteilung","alts":[]},{"t":"N","art":["die"],"w":"persönlichen Daten","pl":"persönlichen Daten","sg":false,"plOnly":true,"note":"","de":"Angaben zur Person wie Name, Adresse, Geburtsdatum","alts":[]},{"t":"N","art":["die"],"w":"Rechtschreibung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Regeln für das richtige Schreiben","alts":[]},{"t":"N","art":["die"],"w":"Richtigkeit","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Tatsache, dass etwas korrekt ist","alts":[]},{"t":"N","art":["die"],"w":"Schulbildung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Bildung, die man in der Schule bekommen hat","alts":[]},{"t":"N","art":["die"],"w":"Sprachkenntnisse","pl":"Sprachkenntnisse","sg":false,"plOnly":true,"note":"","de":"das Wissen, wie gut man Sprachen kann","alts":[]},{"t":"N","art":["die"],"w":"Wahrscheinlichkeit","pl":null,"sg":true,"plOnly":false,"note":"mit großer Wahrscheinlichkeit","de":"wie sicher es ist, dass etwas passiert","alts":[]},{"t":"V","book":"anpassen an","ans":["anpassen an"],"irr":false,"de":"etwas so verändern, dass es passt"},{"t":"V","book":"beherrschen (eine Sprache)","ans":["beherrschen"],"irr":false,"de":"etwas sehr gut können"},{"t":"V","book":"versehen* mit","ans":["versehen mit"],"irr":true,"de":"mit etwas ausstatten (z. B. mit Unterschrift versehen)"},{"t":"V","book":"verfassen","ans":["verfassen"],"irr":false,"de":"einen Text schreiben"},{"t":"A","book":"formal","ans":["formal"],"irr":false,"de":"die äußere Form betreffend; offiziell"},{"t":"A","book":"übersichtlich","ans":["übersichtlich"],"irr":false,"de":"klar geordnet, leicht zu lesen"},{"t":"A","book":"seriös","ans":["seriös"],"irr":false,"de":"ernsthaft, vertrauenswürdig"},{"t":"A","book":"unseriös","ans":["unseriös"],"irr":false,"de":"nicht vertrauenswürdig"},{"t":"A","book":"professionell","ans":["professionell"],"irr":false,"de":"fachlich gut, wie ein Profi"},{"t":"A","book":"eigenhändig","ans":["eigenhändig"],"irr":false,"de":"selbst mit der eigenen Hand (z. B. eigenhändig unterschreiben)"}]},{"page":"S. 24","title":"B eine Stellenanzeige verstehen","words":[{"t":"N","art":["die"],"w":"Stellenanzeige","pl":"Stellenanzeigen","sg":false,"plOnly":false,"note":"","de":"eine Anzeige, in der eine Firma eine Arbeitsstelle anbietet","alts":[]},{"t":"N","art":["das"],"w":"Delikatessengeschäft","pl":"Delikatessengeschäfte","sg":false,"plOnly":false,"note":"","de":"ein Geschäft für feine, besondere Lebensmittel","alts":[]},{"t":"N","art":["der"],"w":"Einzelhandel","pl":null,"sg":true,"plOnly":false,"note":"","de":"der Verkauf von Waren direkt an Kunden","alts":[]},{"t":"N","art":["die"],"w":"Beratung","pl":null,"sg":true,"plOnly":false,"note":"","de":"das Geben von Informationen und Tipps","alts":[]},{"t":"N","art":["die"],"w":"Berufsausbildung","pl":"Berufsausbildungen","sg":false,"plOnly":false,"note":"","de":"eine Ausbildung für einen Beruf","alts":[]},{"t":"N","art":["die"],"w":"Präsentation","pl":"Präsentationen","sg":false,"plOnly":false,"note":"hier: Sg.","de":"das Zeigen und Darstellen von Waren; auch: ein Vortrag","alts":[]},{"t":"N","art":["die"],"w":"Ware","pl":"Waren","sg":false,"plOnly":false,"note":"","de":"ein Produkt, das man kaufen kann","alts":[]},{"t":"N","art":["die"],"w":"Qualifikation","pl":"Qualifikationen","sg":false,"plOnly":false,"note":"","de":"eine Fähigkeit oder ein Abschluss, der für einen Beruf wichtig ist","alts":[]},{"t":"N","art":["die"],"w":"Erfahrung","pl":"Erfahrungen","sg":false,"plOnly":false,"note":"in + Dat.","de":"das Wissen, das man durch Erleben und Praxis gewinnt","alts":[]},{"t":"N","art":["die"],"w":"Teamfähigkeit","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Fähigkeit, gut mit anderen zusammenzuarbeiten","alts":[]},{"t":"W","book":"zu Händen (z. Hd.)","ans":["zu Händen"],"irr":false,"de":"an eine bestimmte Person gerichtet (in Briefen)"},{"t":"N","art":["die"],"w":"Einzelhandelskauffrau","pl":"Einzelhandelskauffrauen","sg":false,"plOnly":false,"note":"","de":"eine Frau, die im Einzelhandel ausgebildet ist und verkauft","alts":[]},{"t":"N","art":["der"],"w":"Einzelhandelskaufmann","pl":"Einzelhandelskaufmänner","sg":false,"plOnly":false,"note":"","de":"ein Mann, der im Einzelhandel ausgebildet ist und verkauft","alts":[]},{"t":"N","art":["die"],"w":"Einzelhandelskaufleute","pl":"Einzelhandelskaufleute","sg":false,"plOnly":true,"note":"","de":"Plural für Einzelhandelskaufmann/-frau","alts":[]},{"t":"N","art":["der"],"w":"Leiter","pl":"Leiter","sg":false,"plOnly":false,"note":"","de":"eine Person, die etwas führt; der Chef (männlich)","alts":[]},{"t":"N","art":["die"],"w":"Leiterin","pl":"Leiterinnen","sg":false,"plOnly":false,"note":"","de":"eine Person, die etwas führt; die Chefin (weiblich)","alts":[]},{"t":"N","art":["die"],"w":"Lebensmittelabteilung","pl":"Lebensmittelabteilungen","sg":false,"plOnly":false,"note":"","de":"der Bereich in einem Kaufhaus mit Lebensmitteln","alts":[]},{"t":"N","art":["das"],"w":"Kaufhaus","pl":"Kaufhäuser","sg":false,"plOnly":false,"note":"","de":"ein großes Geschäft mit vielen Abteilungen","alts":[]},{"t":"N","art":["der"],"w":"Erziehungsurlaub","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Zeit, in der man nicht arbeitet, um sich um sein Kind zu kümmern (heute: Elternzeit)","alts":[]},{"t":"N","art":["die"],"w":"Kette","pl":"Ketten","sg":false,"plOnly":false,"note":"","de":"mehrere Geschäfte derselben Firma","alts":[]},{"t":"N","art":["die"],"w":"Hilfskraft","pl":"Hilfskräfte","sg":false,"plOnly":false,"note":"","de":"eine Person, die einfache Arbeiten erledigt","alts":[]},{"t":"N","art":["die"],"w":"Chance","pl":"Chancen","sg":false,"plOnly":false,"note":"","de":"eine gute Möglichkeit","alts":[]},{"t":"V","book":"richten (an + Akk.)","ans":["richten an"],"irr":false,"de":"etwas an jemanden schicken"},{"t":"A","book":"fachkundig","ans":["fachkundig"],"irr":false,"de":"mit viel Fachwissen"},{"t":"A","book":"erfolgreich","ans":["erfolgreich"],"irr":false,"de":"mit Erfolg"},{"t":"A","book":"üblich","ans":["üblich"],"irr":false,"de":"normal, wie es meistens ist"},{"t":"A","book":"vollkommen","ans":["vollkommen"],"irr":false,"de":"ganz, völlig; perfekt"},{"t":"A","book":"flexibel","ans":["flexibel"],"irr":false,"de":"anpassungsfähig"},{"t":"A","book":"überqualifiziert","ans":["überqualifiziert"],"irr":false,"de":"mit mehr Qualifikationen, als für die Stelle nötig sind"},{"t":"A","book":"geeignet (für + Akk.)","ans":["geeignet"],"irr":false,"de":"passend"},{"t":"W","book":"ab sofort","ans":["ab sofort"],"irr":false,"de":"von jetzt an"},{"t":"W","book":"idealerweise","ans":["idealerweise"],"irr":false,"de":"im besten Fall"}]},{"page":"S. 25","title":"C ein Anschreiben verstehen und verfassen","words":[{"t":"N","art":["die"],"w":"Anlage","pl":"Anlagen","sg":false,"plOnly":false,"note":"","de":"ein Dokument, das man zusammen mit einem Brief schickt","alts":[]},{"t":"N","art":["der"],"w":"Betreff","pl":null,"sg":true,"plOnly":false,"note":"","de":"das Thema eines Briefes oder einer E-Mail","alts":[]},{"t":"N","art":["die"],"w":"Annahme","pl":"Annahmen","sg":false,"plOnly":false,"note":"hier: Sg.","de":"die Vermutung","alts":[]},{"t":"N","art":["die"],"w":"Stärke","pl":"Stärken","sg":false,"plOnly":false,"note":"","de":"etwas, das jemand besonders gut kann","alts":[]},{"t":"N","art":["die"],"w":"Probezeit","pl":null,"sg":true,"plOnly":false,"note":"","de":"die erste Zeit in einer neuen Stelle, in der man getestet wird","alts":[]},{"t":"V","book":"auffüllen","ans":["auffüllen"],"irr":false,"de":"etwas wieder voll machen (z. B. Regale)"},{"t":"A","book":"erforderlich","ans":["erforderlich"],"irr":false,"de":"notwendig"},{"t":"W","book":"anschließend","ans":["anschließend"],"irr":false,"de":"danach"}]},{"page":"S. 26","title":"D ein Vorstellungsgespräch verstehen und führen","words":[{"t":"N","art":["die"],"w":"Vorliebe","pl":"Vorlieben","sg":false,"plOnly":false,"note":"","de":"etwas, das man besonders gern mag","alts":[]},{"t":"N","art":["die"],"w":"Fähigkeit","pl":"Fähigkeiten","sg":false,"plOnly":false,"note":"","de":"etwas, das man kann","alts":[]},{"t":"V","book":"umgehen* (mit + Dat.)","ans":["umgehen mit"],"irr":true,"de":"mit etwas oder jemandem auf eine bestimmte Weise handeln"}]}]},{"id":4,"sections":[{"page":"S. 32","title":"Galina Schewchenko ist in einer Besprechung","words":[{"t":"N","art":["der"],"w":"Arbeitsplan","pl":"Arbeitspläne","sg":false,"plOnly":false,"note":"","de":"ein Plan, wer wann welche Arbeit macht","alts":[]},{"t":"N","art":["der"],"w":"Austausch","pl":"Austausche","sg":false,"plOnly":false,"note":"","de":"das Teilen von Informationen oder Meinungen","alts":[]},{"t":"N","art":["der"],"w":"Bedarf","pl":"Bedarfe","sg":false,"plOnly":false,"note":"","de":"das, was man braucht","alts":[]},{"t":"N","art":["der"],"w":"Jour fixe","pl":"Jours fixes","sg":false,"plOnly":false,"note":"","de":"ein regelmäßiges Treffen zu einem festen Termin","alts":[]},{"t":"N","art":["die"],"w":"Krise","pl":"Krisen","sg":false,"plOnly":false,"note":"","de":"eine schwierige, gefährliche Situation","alts":[]},{"t":"N","art":["die"],"w":"Planung","pl":"Planungen","sg":false,"plOnly":false,"note":"","de":"das Vorbereiten von etwas","alts":[]},{"t":"N","art":["das"],"w":"Projekt","pl":"Projekte","sg":false,"plOnly":false,"note":"","de":"eine geplante Aufgabe mit einem Ziel","alts":[]},{"t":"N","art":["das"],"w":"Qualitätsproblem","pl":"Qualitätsprobleme","sg":false,"plOnly":false,"note":"","de":"ein Problem mit der Qualität eines Produkts","alts":[]},{"t":"N","art":["die"],"w":"Sitzung","pl":"Sitzungen","sg":false,"plOnly":false,"note":"","de":"ein offizielles Treffen, eine Besprechung","alts":[]},{"t":"N","art":["die"],"w":"Station","pl":"Stationen","sg":false,"plOnly":false,"note":"","de":"ein Abschnitt; ein Ort, an dem man für eine Zeit ist","alts":[]},{"t":"A","book":"aktuell","ans":["aktuell"],"irr":false,"de":"im Moment wichtig, neu"},{"t":"A","book":"einzeln","ans":["einzeln"],"irr":false,"de":"allein, nicht zusammen"},{"t":"W","book":"pro (+ Akk. oder Dat.)","ans":["pro"],"irr":false,"de":"für jede/n (z. B. „pro Person“)"}]},{"page":"S. 33","title":"A eine Besprechung verstehen","words":[{"t":"N","art":["die"],"w":"Einrichtung","pl":"Einrichtungen","sg":false,"plOnly":false,"note":"","de":"eine Institution; auch: die Möbel in einem Raum","alts":[]},{"t":"N","art":["die"],"w":"Meinungsverschiedenheit","pl":"Meinungsverschiedenheiten","sg":false,"plOnly":false,"note":"","de":"eine Situation, in der Menschen unterschiedliche Meinungen haben","alts":[]},{"t":"N","art":["die"],"w":"Nachtschicht","pl":"Nachtschichten","sg":false,"plOnly":false,"note":"","de":"die Arbeit in der Nacht","alts":[]},{"t":"N","art":["die"],"w":"Rückmeldung","pl":"Rückmeldungen","sg":false,"plOnly":false,"note":"","de":"eine Antwort, ein Feedback","alts":[]},{"t":"N","art":["die"],"w":"Tagesordnung","pl":"Tagesordnungen","sg":false,"plOnly":false,"note":"","de":"die Liste der Themen für eine Besprechung","alts":[]},{"t":"N","art":["der"],"w":"Tagesordnungspunkt","pl":"Tagesordnungspunkte","sg":false,"plOnly":false,"note":"Abk.: TOP","de":"ein Thema auf der Tagesordnung","alts":[]},{"t":"N","art":["der"],"w":"Teilnehmer","pl":"Teilnehmer","sg":false,"plOnly":false,"note":"","de":"eine Person, die bei etwas mitmacht","alts":[]},{"t":"N","art":["der"],"w":"Versuch","pl":"Versuche","sg":false,"plOnly":false,"note":"es ist einen Versuch wert","de":"das Ausprobieren von etwas","alts":[]},{"t":"V","book":"abschließen* (Handlung, Zustand)","ans":["abschließen"],"irr":true,"de":"etwas beenden"},{"t":"V","book":"ausfallen*","ans":["ausfallen"],"irr":true,"de":"nicht stattfinden"},{"t":"V","book":"beschließen*","ans":["beschließen"],"irr":true,"de":"gemeinsam entscheiden"},{"t":"V","book":"sich einig sein*","ans":["sich einig sein"],"irr":true,"de":"die gleiche Meinung haben"},{"t":"V","book":"einstellen (einen Kurs)","ans":["einstellen"],"irr":false,"de":"etwas beenden, nicht mehr fortsetzen"},{"t":"V","book":"entscheiden* über (+ Akk.)","ans":["entscheiden über"],"irr":true,"de":"eine Wahl treffen"},{"t":"V","book":"sich erkundigen","ans":["sich erkundigen"],"irr":false,"de":"nach Informationen fragen"},{"t":"V","book":"sich herumsprechen*","ans":["sich herumsprechen"],"irr":true,"de":"bekannt werden, weil viele davon erzählen"},{"t":"V","book":"kommen* zu (zum nächsten Punkt)","ans":["kommen zu"],"irr":true,"de":"mit einem Thema beginnen"},{"t":"V","book":"liegen* an (+ Dat.)","ans":["liegen an"],"irr":true,"de":"der Grund für etwas sein"},{"t":"V","book":"mitmachen bei","ans":["mitmachen bei"],"irr":false,"de":"teilnehmen"},{"t":"V","book":"weitersehen*","ans":["weitersehen"],"irr":true,"de":"später entscheiden, wie es weitergeht"},{"t":"V","book":"ziehen* in (+ Akk.)","ans":["ziehen in"],"irr":true,"de":"umziehen, an einen neuen Ort gehen"},{"t":"A","book":"einig","ans":["einig"],"irr":false,"de":"mit der gleichen Meinung"},{"t":"A","book":"hauptsächlich","ans":["hauptsächlich"],"irr":false,"de":"vor allem"},{"t":"A","book":"probeweise","ans":["probeweise"],"irr":false,"de":"zum Testen"},{"t":"W","book":"indem","ans":["indem"],"irr":false,"de":"dadurch, dass (nennt die Art und Weise)"},{"t":"W","book":"sobald","ans":["sobald"],"irr":false,"de":"genau dann, wenn"}]},{"page":"S. 34","title":"B ein Protokoll verstehen","words":[{"t":"N","art":["der"],"w":"Beschluss","pl":"Beschlüsse","sg":false,"plOnly":false,"note":"","de":"eine gemeinsame Entscheidung","alts":[]},{"t":"N","art":["die"],"w":"Datei","pl":"Dateien","sg":false,"plOnly":false,"note":"","de":"ein gespeichertes Dokument auf dem Computer","alts":[]},{"t":"N","art":["das"],"w":"Dokument","pl":"Dokumente","sg":false,"plOnly":false,"note":"","de":"ein Schriftstück, ein Text","alts":[]},{"t":"N","art":["die"],"w":"Festplatte","pl":"Festplatten","sg":false,"plOnly":false,"note":"","de":"der Datenspeicher im Computer","alts":[]},{"t":"N","art":["das"],"w":"Firmengelände","pl":"Firmengelände","sg":false,"plOnly":false,"note":"","de":"das Grundstück, auf dem eine Firma steht","alts":[]},{"t":"N","art":["die"],"w":"IT-Abteilung","pl":"IT-Abteilungen","sg":false,"plOnly":false,"note":"","de":"die Abteilung, die sich um Computer und Netzwerke kümmert","alts":[]},{"t":"N","art":["das"],"w":"Kabel","pl":"Kabel","sg":false,"plOnly":false,"note":"","de":"eine Leitung für Strom oder Daten","alts":[]},{"t":"N","art":["die"],"w":"Konferenz","pl":"Konferenzen","sg":false,"plOnly":false,"note":"","de":"ein großes Treffen zum Besprechen von Themen","alts":[]},{"t":"N","art":["der"],"w":"Kundenservice","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Abteilung, die Kunden bei Fragen hilft","alts":[]},{"t":"N","art":["das"],"w":"Modell","pl":"Modelle","sg":false,"plOnly":false,"note":"","de":"eine bestimmte Ausführung eines Produkts","alts":[]},{"t":"N","art":["das"],"w":"Netzwerk","pl":"Netzwerke","sg":false,"plOnly":false,"note":"","de":"verbundene Computer; auch: Kontakte zu Menschen","alts":[]},{"t":"N","art":["das"],"w":"Protokoll","pl":"Protokolle","sg":false,"plOnly":false,"note":"","de":"ein schriftlicher Bericht über eine Besprechung","alts":[]},{"t":"N","art":["das"],"w":"Sekretariat","pl":"Sekretariate","sg":false,"plOnly":false,"note":"","de":"das Büro, das Termine und Post organisiert","alts":[]},{"t":"N","art":["der"],"w":"Server","pl":"Server","sg":false,"plOnly":false,"note":"","de":"ein zentraler Computer, der Daten für andere bereitstellt","alts":[]},{"t":"N","art":["die"],"w":"Übersicht","pl":"Übersichten","sg":false,"plOnly":false,"note":"","de":"eine kurze, klare Darstellung des Wichtigsten","alts":[]},{"t":"V","book":"abbauen (Überstunden)","ans":["abbauen"],"irr":false,"de":"weniger machen, reduzieren"},{"t":"V","book":"abstürzen (Computer)","ans":["abstürzen"],"irr":false,"de":"plötzlich nicht mehr funktionieren"},{"t":"V","book":"austauschen","ans":["austauschen"],"irr":false,"de":"etwas ersetzen; Informationen teilen"},{"t":"V","book":"beachten","ans":["beachten"],"irr":false,"de":"auf etwas achten"},{"t":"V","book":"fertigstellen","ans":["fertigstellen"],"irr":false,"de":"etwas beenden, fertig machen"},{"t":"V","book":"melden bei (+ Dat.)","ans":["melden bei"],"irr":false,"de":"jemandem etwas mitteilen; sich bei jemandem melden"},{"t":"V","book":"Urlaub nehmen*","ans":["Urlaub nehmen"],"irr":true,"de":"freie Tage von der Arbeit nehmen"},{"t":"V","book":"rechnen mit (+ Dat.)","ans":["rechnen mit"],"irr":false,"de":"etwas erwarten"},{"t":"V","book":"speichern auf (+ Dat.) (Daten)","ans":["speichern auf"],"irr":false,"de":"Daten auf einem Datenträger sichern"},{"t":"V","book":"verbringen*","ans":["verbringen"],"irr":true,"de":"Zeit an einem Ort oder mit etwas haben"},{"t":"V","book":"vertreten* (Meinung)","ans":["vertreten"],"irr":true,"de":"eine Meinung haben und sie verteidigen"},{"t":"V","book":"zugreifen* auf (+ Akk.)","ans":["zugreifen auf"],"irr":true,"de":"Daten öffnen und benutzen"},{"t":"A","book":"anliegend","ans":["anliegend"],"irr":false,"de":"mitgeschickt (in Briefen)"},{"t":"A","book":"anwesend","ans":["anwesend"],"irr":false,"de":"da, vor Ort"},{"t":"A","book":"eingeschränkt","ans":["eingeschränkt"],"irr":false,"de":"begrenzt, nicht vollständig"},{"t":"A","book":"energisch","ans":["energisch"],"irr":false,"de":"entschlossen, mit Kraft"},{"t":"A","book":"lokal","ans":["lokal"],"irr":false,"de":"den Ort betreffend, örtlich"},{"t":"A","book":"schulpflichtig","ans":["schulpflichtig"],"irr":false,"de":"im Alter, in dem man zur Schule gehen muss"},{"t":"A","book":"selten","ans":["selten"],"irr":false,"de":"nicht oft"},{"t":"A","book":"übrig","ans":["übrig"],"irr":false,"de":"noch da, weil nicht verbraucht"},{"t":"A","book":"unbedingt","ans":["unbedingt"],"irr":false,"de":"auf jeden Fall"},{"t":"A","book":"zeitweise","ans":["zeitweise"],"irr":false,"de":"manchmal, für eine Zeit"},{"t":"W","book":"für/gegen etwas sein","ans":["für etwas sein","gegen etwas sein"],"irr":false,"de":"etwas unterstützen bzw. ablehnen"},{"t":"W","book":"jeweils","ans":["jeweils"],"irr":false,"de":"jedes Mal; für jeden einzeln"},{"t":"W","book":"spätestens","ans":["spätestens"],"irr":false,"de":"nicht später als"},{"t":"W","book":"während (+ Gen.)","ans":["während"],"irr":false,"de":"in der Zeit von"}]},{"page":"S. 35","title":"C an einer Besprechung teilnehmen, Ergebnisse zusammenfassen","words":[{"t":"N","art":["die"],"w":"Ansicht","pl":"Ansichten","sg":false,"plOnly":false,"note":"","de":"die Meinung","alts":[]},{"t":"N","art":["das"],"w":"Argument","pl":"Argumente","sg":false,"plOnly":false,"note":"","de":"ein Grund, der eine Meinung unterstützt","alts":[]},{"t":"N","art":["das"],"w":"Thema","pl":"Themen","sg":false,"plOnly":false,"note":"","de":"das, worüber man spricht oder schreibt","alts":[]},{"t":"N","art":["die"],"w":"Veranstaltung","pl":"Veranstaltungen","sg":false,"plOnly":false,"note":"","de":"ein organisiertes Ereignis, z. B. ein Fest oder Vortrag","alts":[]},{"t":"N","art":["der"],"w":"Vorschlag","pl":"Vorschläge","sg":false,"plOnly":false,"note":"","de":"eine Idee, die man anderen anbietet","alts":[]},{"t":"N","art":["die"],"w":"Zusammenfassung","pl":"Zusammenfassungen","sg":false,"plOnly":false,"note":"","de":"ein kurzer Text mit dem Wichtigsten","alts":[]},{"t":"V","book":"fördern","ans":["fördern"],"irr":false,"de":"unterstützen, damit sich etwas entwickelt"},{"t":"V","book":"motivieren","ans":["motivieren"],"irr":false,"de":"jemandem Lust auf etwas machen"},{"t":"A","book":"bestimmt","ans":["bestimmt"],"irr":false,"de":"sicher; auch: festgelegt"},{"t":"A","book":"eigentlich","ans":["eigentlich"],"irr":false,"de":"in Wirklichkeit; normalerweise"},{"t":"A","book":"halbstündig","ans":["halbstündig"],"irr":false,"de":"eine halbe Stunde dauernd"},{"t":"W","book":"genauso","ans":["genauso"],"irr":false,"de":"in gleicher Weise"}]},{"page":"S. 36","title":"D ein Protokoll verfassen","words":[{"t":"N","art":["die"],"w":"Ausstattung","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Geräte und Möbel, die man hat","alts":[]},{"t":"N","art":["der"],"w":"Fortbildungswunsch","pl":"Fortbildungswünsche","sg":false,"plOnly":false,"note":"","de":"der Wunsch, eine Weiterbildung zu machen","alts":[]},{"t":"N","art":["der"],"w":"Resturlaub","pl":null,"sg":true,"plOnly":false,"note":"","de":"die Urlaubstage, die man noch nicht genommen hat","alts":[]},{"t":"N","art":["der"],"w":"Urlaubswunsch","pl":"Urlaubswünsche","sg":false,"plOnly":false,"note":"","de":"der Wunsch, zu einer bestimmten Zeit Urlaub zu nehmen","alts":[]},{"t":"N","art":["der"],"w":"Überblick","pl":null,"sg":true,"plOnly":false,"note":"","de":"das Wissen über das Ganze, eine Übersicht","alts":[]},{"t":"N","art":["der"],"w":"Weihnachtsmarkt","pl":"Weihnachtsmärkte","sg":false,"plOnly":false,"note":"","de":"ein Markt in der Adventszeit mit Ständen und Glühwein","alts":[]},{"t":"V","book":"ausschreiben* (eine Stelle)","ans":["ausschreiben"],"irr":true,"de":"öffentlich bekannt machen, dass eine Stelle frei ist"},{"t":"V","book":"bekommen* (einen Überblick)","ans":["bekommen"],"irr":true,"de":"erhalten"},{"t":"V","book":"reinschauen","ans":["reinschauen"],"irr":false,"de":"kurz besuchen oder ansehen (umgangssprachlich)"}]}]}];
+const ART = ['der','die','das'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const TYPE = {N:'Nomen',V:'Verben',A:'Adjektive',W:'weitere Wörter'};
+
+/* ---------- items ---------- */
+const ITEMS = []; const BYKEY = {};
+DATA.forEach(L => L.sections.forEach((S, si) => S.words.forEach(e => {
+  const key = L.id + '|' + e.t + '|' + (e.t === 'N' ? e.art.join('/') + ' ' + e.w : e.ans[0]);
+  const it = {key, L: L.id, si, sec: S, t: e.t, e, dup: !!BYKEY[key]};
+  if (!BYKEY[key]) BYKEY[key] = it;
+  ITEMS.push(it);
+})));
+const uniq = ITEMS.filter(i => !i.dup);
+
+/* ---------- storage ---------- */
+let ST = {p: {}, opt: {}};
+try { const r = localStorage.getItem('lwz-v1'); if (r) ST = Object.assign(ST, JSON.parse(r)); } catch (e) {}
+const save = () => { try { localStorage.setItem('lwz-v1', JSON.stringify(ST)); } catch (e) {} };
+const O = Object.assign({lesson: 1, sec: 'all', onlyErr: false, plural: true, types: {N:1,V:1,A:1,W:1}}, ST.opt);
+ST.opt = O;
+const P = (k, m) => (ST.p[k] && ST.p[k][m]) || {b: 0, s: 0, w: 0};
+function record(k, m, ok) {
+  ST.p[k] = ST.p[k] || {};
+  const r = P(k, m);
+  r.s++; if (ok) r.b = Math.min(5, r.b + 1); else { r.b = 0; r.w++; }
+  ST.p[k][m] = r; save();
+}
+const isErr = (k, m) => { const r = P(k, m); return r.w > 0 && r.b < 3; };
+
+/* ---------- speech ---------- */
+let voice = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang));
+  voice = vs.find(v => /de-DE/i.test(v.lang) && /google|natural|online/i.test(v.name)) || vs.find(v => /de-DE/i.test(v.lang)) || vs[0] || null;
+  $('#voiceWarn').innerHTML = (speechSynthesis.getVoices().length && !voice) ? '<p class="warn">Auf diesem Gerät wurde keine deutsche Stimme gefunden. Das Diktat funktioniert am besten in Chrome, Edge oder Safari bzw. auf dem Handy.</p>' : '';
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(t, slow) {
+  if (!('speechSynthesis' in window)) { $('#voiceWarn').innerHTML = '<p class="warn">Dieser Browser kann keinen Text vorlesen.</p>'; return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'de-DE'; if (voice) u.voice = voice; u.rate = slow ? 0.55 : 0.9;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ---------- helpers ---------- */
+const artCls = a => a.length > 1 ? 'dd' : a[0];
+const artHTML = a => `<span class="${artCls(a)}">${a.join('/')}</span>`;
+function plTxt(e) {
+  if (e.plOnly) return 'nur Plural';
+  if (e.sg) return 'kein Plural';
+  return e.pl ? 'die ' + e.pl : 'kein Plural';
+}
+function label(e) {
+  if (e.t === 'N') return artHTML(e.art) + ' ' + esc(e.w);
+  return esc(e.book);
+}
+const norm = s => s.replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?,;:]+$/, '').toLowerCase();
+function answers(e) {
+  if (e.t !== 'N') return e.ans;
+  const ws = [e.w].concat(e.alts || []);
+  return e.art.flatMap(a => ws.map(w => a + ' ' + w));
+}
+function spoken(e) { return e.t === 'N' ? e.w : e.ans[0]; }
+
+/* article rules */
+const RULES = [
+  [/^Ge.*e$/, 'das', 'Nomen mit Ge- … -e sind meistens das (das Gebäude, das Gelände).'],
+  [/(ung|heit|keit|schaft|ion|tät|ik|ur|enz|anz|ei|ie)$/, 'die', 'Endungen -ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ur, -enz, -ei, -ie → immer bzw. fast immer die.'],
+  [/in$/, 'die', 'Weibliche Personen auf -in → die (die Mitarbeiterin).'],
+  [/(chen|lein|ment|um|ma)$/, 'das', 'Endungen -chen, -lein, -ment, -um, -ma → meistens das (das Dokument, das Zentrum, das Thema).'],
+  [/nis$/, 'das', 'Endung -nis → meistens das (das Zeugnis) – aber: die Kenntnis, die Erlaubnis.'],
+  [/en$/, 'das', 'Nomen aus einem Verb (Infinitiv) sind immer das: unternehmen → das Unternehmen.'],
+  [/(ling|ismus|or|ant|ist|eur)$/, 'der', 'Endungen -ling, -ismus, -or, -ant, -ist, -eur → der.'],
+  [/er$/, 'der', 'Personen und Geräte auf -er sind oft der (der Teilnehmer, der Server).'],
+  [/e$/, 'die', 'Nomen auf -e sind sehr oft die (ca. 90 %) – Ausnahmen: z. B. der Kunde, das Gebäude.']
+];
+function ruleFor(e) {
+  if (e.art.length > 1) return 'Nominalisiertes Adjektiv oder Partizip: <b class="der">der</b> oder <b class="die">die</b> – je nach Person (der/die Vorgesetzte, die Vorgesetzten).';
+  const last = e.w.split(/[\s-]/).pop();
+  for (const [re, a, txt] of RULES) if (re.test(last)) {
+    return a === e.art[0] ? 'Regel: ' + txt : '<b>Ausnahme!</b> ' + txt + ' Hier aber: <b class="' + e.art[0] + '">' + e.art[0] + '</b>.';
+  }
+  return last.length > 9 ? 'Tipp: Bei zusammengesetzten Nomen bestimmt das <b>letzte</b> Wort den Artikel (das Büro + das Gebäude → das Bürogebäude).' : '';
+}
+
+/* LCS diff */
+function diff(a, b) {
+  const n = a.length, m = b.length, d = Array.from({length: n + 1}, () => new Array(m + 1).fill(0));
+  const eq = (x, y) => x.toLowerCase() === y.toLowerCase();
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = eq(a[i], b[j]) ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  let i = 0, j = 0, A = '', B = '';
+  while (i < n || j < m) {
+    if (i < n && j < m && eq(a[i], b[j])) { A += esc(a[i]); B += esc(b[j]); i++; j++; }
+    else if (j < m && (i >= n || d[i][j + 1] >= d[i + 1][j])) { B += '<span class="m">' + esc(b[j]) + '</span>'; j++; }
+    else { A += '<span class="x">' + esc(a[i]) + '</span>'; i++; }
+  }
+  return {A, B, score: d[0][0]};
+}
+
+/* ---------- pool & picking ---------- */
+function pool(mode) {
+  return uniq.filter(it => {
+    if (O.lesson !== 0 && it.L !== O.lesson) return false;
+    if (O.lesson !== 0 && O.sec !== 'all') {
+      // include duplicates that live in the chosen section
+      if (!ITEMS.some(x => x.key === it.key && x.si === +O.sec)) return false;
+    }
+    if (mode === 'a') { if (it.t !== 'N' || it.e.plOnly) return false; }
+    else if (!O.types[it.t]) return false;
+    if (O.onlyErr && !isErr(it.key, mode)) return false;
+    return true;
+  });
+}
+const recent = [];
+function pick(mode) {
+  const pl = pool(mode); if (!pl.length) return null;
+  let cand = pl.filter(i => !recent.includes(i.key)); if (!cand.length) cand = pl;
+  const W = [6, 4, 3, 2, 1, 1];
+  const ws = cand.map(i => { const r = P(i.key, mode); return r.s === 0 ? 3 : W[r.b]; });
+  let x = Math.random() * ws.reduce((a, b) => a + b, 0), k = 0;
+  while (x > ws[k]) { x -= ws[k]; k++; }
+  const it = cand[Math.min(k, cand.length - 1)];
+  recent.push(it.key); if (recent.length > Math.min(5, Math.floor(pl.length / 2))) recent.shift();
+  return it;
+}
+
+/* ---------- top bars ---------- */
+let view = 'artikel';
+function lessonBar() {
+  const ls = [1, 2, 3, 4].map(n => `<button class="chip" data-l="${n}" aria-pressed="${O.lesson === n}">Lektion ${n}</button>`).join('');
+  $('#lessonBar').innerHTML = ls + `<button class="chip" data-l="0" aria-pressed="${O.lesson === 0}">Alle gemischt</button>`;
+}
+function secSelect() {
+  if (O.lesson === 0) return '';
+  const L = DATA.find(l => l.id === O.lesson);
+  return `<select id="secSel" aria-label="Abschnitt"><option value="all">Alle Abschnitte</option>${L.sections.map((s, i) => `<option value="${i}" ${O.sec === String(i) ? 'selected' : ''}>${esc(s.page)} · ${esc(s.title)}</option>`).join('')}</select>`;
+}
+function optBar() {
+  let h = '';
+  if (view === 'artikel' || view === 'diktat') {
+    h += secSelect();
+    h += `<label class="tog"><input type="checkbox" id="onlyErr" ${O.onlyErr ? 'checked' : ''}> Nur Fehler üben</label>`;
+  }
+  if (view === 'diktat') {
+    h += Object.keys(TYPE).map(t => `<button class="chip" data-t="${t}" aria-pressed="${!!O.types[t]}">${TYPE[t]}</button>`).join('');
+    h += `<label class="tog"><input type="checkbox" id="plTog" ${O.plural ? 'checked' : ''}> Plural abfragen</label>`;
+  }
+  if (view === 'liste') h += `<input class="search" id="q" type="search" placeholder="Wort suchen …" aria-label="Wort suchen" value="${esc(listQ)}">` + secSelect();
+  $('#optBar').innerHTML = h;
+}
+
+/* ---------- article trainer ---------- */
+const sess = {a: {r: 0, f: 0, st: 0}, d: {r: 0, f: 0, st: 0}};
+let A = null;
+function statsHTML(m) { const s = sess[m]; return `<div class="stats"><span>Richtig <b>${s.r}</b></span><span>Falsch <b>${s.f}</b></span><span>Serie <b>${s.st}</b></span></div>`; }
+function emptyHTML(m) {
+  return O.onlyErr ? '<div class="card empty"><h2>Keine Fehler in dieser Auswahl.</h2><p>Sehr gut! Schalte „Nur Fehler üben“ aus, um weiterzulernen.</p></div>'
+                   : '<div class="card empty"><h2>Keine Wörter ausgewählt.</h2><p>Wähle eine andere Lektion oder Wortart.</p></div>';
+}
+function artikelNew() {
+  const it = pick('a');
+  if (!it) { $('#view').innerHTML = emptyHTML('a'); return; }
+  A = {it, done: false};
+  const r = P(it.key, 'a');
+  $('#view').innerHTML = `<div class="card" id="card">
+    <div class="meta"><span>Lektion ${it.L} · ${esc(it.sec.page)}</span><span>Fach ${r.b}/5</span></div>
+    <div class="word">${esc(it.e.w)}</div>
+    <div class="sub">${it.e.note ? esc(it.e.note) : '&nbsp;'}</div>
+    <div class="arts">${ART.map((a, i) => `<button class="bg-${a}" data-a="${a}" aria-keyshortcuts="${i + 1}">${a}</button>`).join('')}</div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>${statsHTML('a')}<p class="hint">Tasten 1 = der · 2 = die · 3 = das · Enter = weiter</p>`;
+}
+function artikelAnswer(a) {
+  if (!A || A.done) return;
+  A.done = true;
+  const e = A.it.e, ok = e.art.includes(a);
+  record(A.it.key, 'a', ok);
+  const s = sess.a; if (ok) { s.r++; s.st++; } else { s.f++; s.st = 0; }
+  document.querySelectorAll('.arts button').forEach(b => { b.disabled = !e.art.includes(b.dataset.a) && b.dataset.a !== a; if (b.dataset.a === a) b.classList.add('pick'); });
+  $('#card').classList.add('c-' + artCls(e.art));
+  const rule = ruleFor(e);
+  $('#fb').innerHTML = `<div class="v ${ok ? 'ok' : 'bad'}">${ok ? 'Richtig!' : 'Leider falsch.'} ${artHTML(e.art)} ${esc(e.w)}</div>
+    <dl><dt>Plural</dt><dd>${esc(plTxt(e))}</dd><dt>Bedeutung</dt><dd>${esc(e.de)}</dd>${e.note ? `<dt>Hinweis</dt><dd>${esc(e.note)}</dd>` : ''}</dl>
+    ${rule ? `<div class="rule">${rule}</div>` : ''}
+    <div class="row"><button class="btn sec" data-say="${esc(e.art[0] + ' ' + e.w)}">${SPK.replace('<svg', '<svg width="18" height="18"')} Anhören</button><button class="btn big" id="next">Weiter</button></div>`;
+  $('#fb').classList.add('show');
+  document.querySelector('.stats').outerHTML = statsHTML('a');
+  $('#next').focus();
+}
+
+/* ---------- dictation ---------- */
+let D = null;
+const KEYS = ['ä', 'ö', 'ü', 'ß'];
+function diktatNew() {
+  const it = pick('d');
+  if (!it) { $('#view').innerHTML = emptyHTML('d'); return; }
+  D = {it, step: 'sg', done: false};
+  renderDiktat();
+  speak(spoken(it.e));
+}
+function renderDiktat() {
+  const it = D.it, e = it.e, r = P(it.key, 'd');
+  const isPl = D.step === 'pl';
+  const prompt = isPl ? `Jetzt den <b>Plural</b>: ${artHTML(e.art)} ${esc(e.w)} → die …` :
+    (e.t === 'N' ? 'Schreibe das Nomen <b>mit Artikel</b>.' : `Schreibe das ${({V:'Verb',A:'Adjektiv',W:'Wort / den Ausdruck'})[e.t]}.`);
+  $('#view').innerHTML = `<div class="card" id="card">
+    <div class="meta"><span>Lektion ${it.L} · ${esc(it.sec.page)} · ${TYPE[e.t]}</span><span>Fach ${r.b}/5</span></div>
+    <div class="play"><button class="btn" id="say">${SPK} Anhören</button><button class="btn sec" id="slow">Langsamer</button></div>
+    <p class="sub">${prompt}</p>
+    <form id="df" autocomplete="off"><input class="ans" id="ans" aria-label="Deine Antwort" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${isPl ? 'die …' : e.t === 'N' ? 'der / die / das …' : '…'}">
+    <div class="keys">${KEYS.map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>
+    <div class="row"><button class="btn sec" type="button" id="tip">Erklärung zeigen</button><button class="btn sec" type="button" id="skip">Weiß nicht</button><button class="btn big" type="submit">Prüfen</button></div></form>
+    <div class="sub" id="tipTxt" style="margin-top:12px"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>${statsHTML('d')}<p class="hint">Groß-/Kleinschreibung wird nicht bewertet. Umlaute und ß schon (ae ≠ ä).</p>`;
+  setTimeout(() => { const i = $('#ans'); if (i) i.focus(); }, 30);
+}
+function diktatCheck(giveUp) {
+  if (!D || D.done) { diktatNext(); return; }
+  const inp = $('#ans'), val = giveUp ? '' : inp.value, e = D.it.e;
+  if (!giveUp && !val.trim()) { inp.focus(); return; }
+  const isPl = D.step === 'pl';
+  const exp = isPl ? ['die ' + e.pl, e.pl] : answers(e);
+  const u = norm(val), ok = exp.some(x => norm(x) === u);
+  // best match for diff
+  let best = exp[0], bs = -1;
+  exp.forEach(x => { const d = diff(u, norm(x)).score - Math.abs(norm(x).length - u.length) * 0.01; if (d > bs) { bs = d; best = x; } });
+  if (!isPl || !ok) {} // record below
+  D.done = true;
+  if (!isPl) { D.okSg = ok; }
+  const finalStep = isPl || !ok || !(O.plural && e.t === 'N' && e.pl && !e.plOnly);
+  const overall = isPl ? D.okSg && ok : ok;
+  if (finalStep) {
+    record(D.it.key, 'd', overall);
+    const s = sess.d; if (overall) { s.r++; s.st++; } else { s.f++; s.st = 0; }
+  }
+  inp.classList.add(ok ? 'ok' : 'bad'); inp.readOnly = true;
+  const shown = val.replace(/\s+/g, ' ').trim(), df = diff(shown, best);
+  let artNote = '';
+  if (!ok && !giveUp && !isPl && e.t === 'N') {
+    const ua = u.split(' ')[0];
+    if (ART.includes(ua) && !e.art.includes(ua)) artNote = `<div class="rule">Falscher Artikel. ${ruleFor(e) || ''}</div>`;
+    else if (!ART.includes(ua)) artNote = '<div class="rule">Denk an den Artikel: der, die oder das.</div>';
+  }
+  if (e.t === 'N') $('#card').classList.add('c-' + artCls(e.art));
+  const more = !finalStep;
+  $('#fb').innerHTML = `<div class="v ${ok ? 'ok' : 'bad'}">${ok ? 'Richtig!' : giveUp ? 'Lösung:' : 'Nicht ganz.'}</div>
+    ${!ok && !giveUp ? `<div class="lab">Deine Antwort</div><div class="diff">${df.A || '—'}</div>` : ''}
+    <div class="lab">Richtig</div><div class="diff">${ok || giveUp ? (isPl ? 'die ' + esc(e.pl) : e.t === 'N' ? artHTML(e.art) + ' ' + esc(e.w) : esc(best)) : df.B}</div>
+    ${artNote}
+    <dl>${e.t === 'N' ? `<dt>Plural</dt><dd>${esc(plTxt(e))}</dd>` : `<dt>Im Buch</dt><dd>${esc(e.book)}${e.irr ? ' <span class="tag">unregelmäßig</span>' : ''}</dd>`}
+    <dt>Bedeutung</dt><dd>${esc(e.de)}</dd>${e.note ? `<dt>Hinweis</dt><dd>${esc(e.note)}</dd>` : ''}</dl>
+    <div class="row"><button class="btn big" id="next">${more ? 'Weiter zum Plural' : 'Nächstes Wort'}</button></div>`;
+  $('#fb').classList.add('show');
+  document.querySelector('.stats').outerHTML = statsHTML('d');
+  $('#next').focus();
+}
+function diktatNext() {
+  const e = D && D.it.e;
+  if (D && D.done && D.step === 'sg' && D.okSg && O.plural && e.t === 'N' && e.pl && !e.plOnly) {
+    D.step = 'pl'; D.done = false; renderDiktat(); speak(e.pl); return;
+  }
+  diktatNew();
+}
+
+/* ---------- word list ---------- */
+let listQ = '';
+function liste() {
+  const q = norm(listQ);
+  const lessons = DATA.filter(L => q || O.lesson === 0 || L.id === O.lesson);
+  let h = '', n = 0;
+  lessons.forEach(L => {
+    L.sections.forEach((S, si) => {
+      if (!q && O.lesson !== 0 && O.sec !== 'all' && +O.sec !== si) return;
+      const ws = S.words.filter(e => !q || norm((e.t === 'N' ? e.art.join(' ') + ' ' + e.w + ' ' + (e.pl || '') : e.book) + ' ' + e.de).includes(q));
+      if (!ws.length) return;
+      h += `<h2 class="sec">Lektion ${L.id} · ${esc(S.page)} <span>${esc(S.title)}</span></h2>`;
+      let lastT = '';
+      ws.forEach(e => {
+        n++;
+        if (e.t !== lastT) { h += `<div class="cat">${TYPE[e.t]}</div>`; lastT = e.t; }
+        const say = e.t === 'N' ? e.art[0] + ' ' + e.w : e.ans[0];
+        h += `<div class="li"><button class="sp" data-say="${esc(say)}" aria-label="${esc(say)} anhören">${SPK}</button>
+          <div><div class="w">${label(e)}${e.t !== 'N' && e.irr ? '<span class="tag">unregelm.</span>' : ''}</div>${e.t === 'N' ? `<div class="p">Pl.: ${esc(plTxt(e))}${e.note ? ' · ' + esc(e.note) : ''}</div>` : ''}</div>
+          <div class="d">${esc(e.de)}</div></div>`;
+      });
+    });
+  });
+  $('#view').innerHTML = (n ? `<p class="hint" style="text-align:left">${n} Einträge</p>` + h : '<div class="empty">Kein Wort gefunden.</div>');
+}
+
+/* ---------- progress ---------- */
+const BC = ['var(--line)', 'color-mix(in srgb,var(--die) 70%,transparent)', 'color-mix(in srgb,var(--die) 35%,var(--das) 25%)', 'color-mix(in srgb,var(--das) 45%,transparent)', 'color-mix(in srgb,var(--das) 75%,transparent)', 'var(--das)'];
+let resetArm = false;
+function progRow(name, list, m) {
+  const c = [0, 0, 0, 0, 0, 0]; let seen = 0;
+  list.forEach(it => { const r = P(it.key, m); if (r.s) seen++; c[r.s ? r.b : 0]++; });
+  const sure = c[3] + c[4] + c[5], tot = list.length || 1;
+  const segs = c.map((v, i) => v ? `<i style="width:${v / tot * 100}%;background:${BC[i]}" title="Fach ${i}: ${v}"></i>` : '').join('');
+  return `<div class="pr"><span>${name}</span><div class="boxes" role="img" aria-label="${sure} von ${list.length} sicher">${segs}</div><b>${Math.round(sure / tot * 100)} %</b></div>`;
+}
+function fortschritt() {
+  let h = '<div class="key"><span><i style="background:var(--line)"></i>neu / Fach 0</span><span><i style="background:' + BC[1] + '"></i>Fach 1</span><span><i style="background:' + BC[2] + '"></i>Fach 2</span><span><i style="background:' + BC[4] + '"></i>Fach 3–5 = sicher</span></div>';
+  [1, 2, 3, 4].forEach(l => {
+    const L = uniq.filter(i => i.L === l);
+    h += `<div class="prog"><h3>Lektion ${l}</h3>${progRow('Artikel', L.filter(i => i.t === 'N' && !i.e.plOnly), 'a')}${progRow('Diktat', L, 'd')}</div>`;
+  });
+  const errs = [];
+  uniq.forEach(it => ['a', 'd'].forEach(m => { if (isErr(it.key, m)) errs.push([it, m, P(it.key, m).w]); }));
+  errs.sort((a, b) => b[2] - a[2]);
+  h += `<div class="prog"><h3>Fehlerliste (${errs.length})</h3>
+    <p class="hint" style="text-align:left">Ein Wort verlässt die Liste, wenn du es 3-mal hintereinander richtig hast. Falsche Wörter kommen im Training häufiger dran.</p>
+    ${errs.length ? `<div class="row" style="margin:6px 0 12px"><button class="btn" data-go="artikel">Artikel-Fehler üben</button><button class="btn" data-go="diktat">Diktat-Fehler üben</button></div>
+    <table><thead><tr><th>Wort</th><th>Übung</th><th>Lektion</th><th>Fehler</th></tr></thead><tbody>${errs.slice(0, 80).map(([it, m, w]) => `<tr><td>${label(it.e)}</td><td>${m === 'a' ? 'Artikel' : 'Diktat'}</td><td>${it.L}</td><td class="n">${w}</td></tr>`).join('')}</tbody></table>` : '<p>Noch keine Fehler gespeichert.</p>'}
+  </div>
+  <div class="row"><button class="btn sec" id="reset">${resetArm ? 'Wirklich alles löschen? Nochmal klicken' : 'Lernstand zurücksetzen'}</button></div>`;
+  $('#view').innerHTML = h;
+}
+
+/* ---------- routing ---------- */
+function show() {
+  const h = location.hash.slice(1);
+  view = ['artikel', 'diktat', 'liste', 'fortschritt'].includes(h) ? h : 'artikel';
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === view ? 'page' : 'false'));
+  $('#lessonBar').style.display = view === 'fortschritt' ? 'none' : '';
+  resetArm = false;
+  lessonBar(); optBar(); render();
+}
+function render() {
+  if (view === 'artikel') artikelNew();
+  else if (view === 'diktat') diktatNew();
+  else if (view === 'liste') liste();
+  else fortschritt();
+}
+window.addEventListener('hashchange', show);
+
+/* ---------- events ---------- */
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button,a'); if (!t) return;
+  if (t.dataset.l !== undefined) { O.lesson = +t.dataset.l; O.sec = 'all'; save(); lessonBar(); optBar(); render(); return; }
+  if (t.dataset.t) { O.types[t.dataset.t] = O.types[t.dataset.t] ? 0 : 1; save(); optBar(); render(); return; }
+  if (t.dataset.a) { artikelAnswer(t.dataset.a); return; }
+  if (t.dataset.say) { speak(t.dataset.say); return; }
+  if (t.dataset.k) { const i = $('#ans'); if (i && !i.readOnly) { const s = i.selectionStart ?? i.value.length, e2 = i.selectionEnd ?? s; i.value = i.value.slice(0, s) + t.dataset.k + i.value.slice(e2); i.focus(); i.setSelectionRange(s + 1, s + 1); } return; }
+  if (t.dataset.go) { O.onlyErr = true; O.lesson = 0; O.sec = 'all'; save(); location.hash = t.dataset.go; return; }
+  switch (t.id) {
+    case 'next': view === 'artikel' ? artikelNew() : diktatNext(); break;
+    case 'say': speak(D.step === 'pl' ? D.it.e.pl : spoken(D.it.e)); $('#ans').focus(); break;
+    case 'slow': speak(D.step === 'pl' ? D.it.e.pl : spoken(D.it.e), true); $('#ans').focus(); break;
+    case 'tip': $('#tipTxt').textContent = 'Erklärung: ' + D.it.e.de; $('#ans').focus(); break;
+    case 'skip': diktatCheck(true); break;
+    case 'reset': if (resetArm) { ST.p = {}; save(); resetArm = false; } else resetArm = true; fortschritt(); break;
+  }
+});
+document.addEventListener('submit', ev => { ev.preventDefault(); if (ev.target.id === 'df') diktatCheck(false); });
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'secSel') { O.sec = t.value; save(); render(); }
+  if (t.id === 'onlyErr') { O.onlyErr = t.checked; save(); render(); }
+  if (t.id === 'plTog') { O.plural = t.checked; save(); }
+});
+document.addEventListener('input', ev => { if (ev.target.id === 'q') { listQ = ev.target.value; liste(); } });
+document.addEventListener('keydown', ev => {
+  if (view === 'artikel' && A) {
+    if (!A.done && ['1', '2', '3'].includes(ev.key)) { artikelAnswer(ART[+ev.key - 1]); ev.preventDefault(); }
+    else if (A.done && ev.key === 'Enter' && !(ev.target.closest && ev.target.closest('button'))) { artikelNew(); ev.preventDefault(); }
+  }
+  if (view === 'diktat' && D && D.done && ev.key === 'Enter' && ev.target.id === 'ans') { ev.preventDefault(); diktatNext(); }
+});
+show();
+}
+</script>
+</body>
+</html>

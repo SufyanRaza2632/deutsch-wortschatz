@@ -337,7 +337,7 @@ function artikelNew() {
 }
 function artikelAnswer(a) {
   if (!A || A.done) return;
-  A.done = true; track('artikel-geuebt');
+  A.done = true;
   const e = A.it.e, ok = e.art.includes(a);
   record(A.it.key, 'a', ok);
   const s = sess.a; if (ok) { s.r++; s.st++; } else { s.f++; s.st = 0; }
@@ -391,7 +391,7 @@ function diktatCheck(giveUp) {
   let best = exp[0], bs = -1;
   exp.forEach(x => { const d = diff(u, norm(x)).score - Math.abs(norm(x).length - u.length) * 0.01; if (d > bs) { bs = d; best = x; } });
   if (!isPl || !ok) {} // record below
-  D.done = true; track('diktat-geuebt');
+  D.done = true;
   if (!isPl) { D.okSg = ok; }
   const finalStep = isPl || !ok || !(O.plural && e.t === 'N' && e.pl && !e.plOnly);
   const overall = isPl ? D.okSg && ok : ok;
@@ -549,7 +549,7 @@ function showMean(force) {
 }
 function praepAnswer(i) {
   if (!V || V.done) return;
-  V.done = true; track('praep-geuebt');
+  V.done = true;
   const e = V.it.e, right = psig(e.parts), ok = psig(V.opts[i]) === right;
   record(V.it.key, 'p', ok);
   const s = sess.p; if (ok) { s.r++; s.st++; } else { s.f++; s.st = 0; }
@@ -572,15 +572,6 @@ function praepList() {
     </tbody></table>`).join('');
 }
 
-/* ---------- usage counting (GoatCounter, no cookies) ---------- */
-const counted = {};
-function track(name) {
-  if (counted[name]) return; counted[name] = 1;   // once per visit
-  const go = () => { try { window.goatcounter.count({path: name, title: name, event: true}); } catch (e) {} };
-  if (window.goatcounter && window.goatcounter.count) go();
-  else window.addEventListener('load', () => setTimeout(go, 500), {once: true});
-}
-
 /* ---------- routing ---------- */
 function show() {
   const h = location.hash.slice(1);
@@ -589,7 +580,6 @@ function show() {
   $('#lessonBar').style.display = (view === 'fortschritt' || view === 'praep') ? 'none' : '';
   resetArm = false;
   lessonBar(); optBar(); render();
-  track('ansicht-' + view);
 }
 function render() {
   if (view === 'artikel') artikelNew();
@@ -603,7 +593,7 @@ window.addEventListener('hashchange', show);
 /* ---------- events ---------- */
 document.addEventListener('click', ev => {
   const t = ev.target.closest('button,a'); if (!t) return;
-  if (t.dataset.l !== undefined) { O.lesson = +t.dataset.l; track(view + '-lektion-' + (O.lesson || 'alle')); O.sec = 'all'; save(); lessonBar(); optBar(); render(); return; }
+  if (t.dataset.l !== undefined) { O.lesson = +t.dataset.l; O.sec = 'all'; save(); lessonBar(); optBar(); render(); return; }
   if (t.dataset.t) { O.types[t.dataset.t] = O.types[t.dataset.t] ? 0 : 1; save(); optBar(); render(); return; }
   if (t.dataset.a) { artikelAnswer(t.dataset.a); return; }
   if (t.dataset.o !== undefined) { praepAnswer(+t.dataset.o); return; }

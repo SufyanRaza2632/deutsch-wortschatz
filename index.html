@@ -87,6 +87,23 @@ label.tog input{width:20px;height:20px;accent-color:var(--ink)}
 .li .w{font-weight:700}.li .p{color:var(--mut);font-size:15px}.li .d{font-size:15px}
 .sp{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);display:grid;place-items:center}
 .sp svg{width:18px;height:18px}
+.ck{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;border-radius:5px;margin-left:3px;vertical-align:1px}
+.ck.akk{background:light-dark(#ffe1cc,#5a2e12);color:light-dark(#8a3a07,#ffc29a)}
+.ck.dat{border:1.5px solid light-dark(#6b46c1,#b9a2ff);color:light-dark(#5b37b0,#c9b6ff)}
+.vb{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(28px,6.5vw,44px);text-align:center;margin:18px 0 6px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.opts button{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;min-height:60px;padding:8px;font-weight:700;font-size:17px;line-height:1.5}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.opts button:disabled{cursor:default}
+.mean{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:15px;text-align:center}
+.mean .en{color:var(--mut);margin-top:2px}
+.exs{margin-top:16px;display:grid;gap:8px}
+.exs p{margin:0;font-size:16px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
+.exs small{display:block;color:var(--mut);font-size:13px}
+.vt mark,.exs mark{background:color-mix(in srgb,#f5c542 45%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.blank{display:inline-block;min-width:2.6em;border-bottom:2px solid var(--ink);text-align:center;color:transparent}
+.vt td{vertical-align:top}.vt .vv{font-weight:700;white-space:nowrap}
 .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--mut);margin-left:6px;vertical-align:2px;font-weight:700}
 /* progress */
 .prog{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
@@ -101,19 +118,21 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 td.n{text-align:right}
 .about{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}.about h2{font-size:22px;margin-bottom:8px}.about p{max-width:68ch;margin:8px 0}
 footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
-@media(max-width:600px){.li{grid-template-columns:44px minmax(0,1fr)}.li .d{grid-column:2}.legend{display:none}.arts button{min-height:72px}}
+.tabs .sm{display:none}
+@media(max-width:600px){.tabs{gap:0}.tabs a{padding:12px 7px;font-size:14.5px}.tabs .lg{display:none}.tabs .sm{display:inline}.vt thead{display:none}.vt tr{display:block;padding:12px 0;border-top:1px solid var(--line)}.vt td{display:block;border:0;padding:2px 0;white-space:normal!important}.li{grid-template-columns:44px minmax(0,1fr)}.li .d{grid-column:2}.legend{display:none}.arts button{min-height:72px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="top"><h1>Lernwortschatz · Lektion 1–5<small>Artikel, Plural und Diktat – Wortschatz aus dem Kursbuch</small></h1>
+  <div class="top"><h1>Lernwortschatz · Lektion 1–5<small>Artikel, Plural, Diktat und Verben mit Präpositionen</small></h1>
   <div class="legend" aria-hidden="true"><span class="bg-der">der</span><span class="bg-die">die</span><span class="bg-das">das</span></div></div>
   <nav class="tabs" aria-label="Bereiche">
-    <a href="#artikel" data-v="artikel">Artikel-Trainer</a>
+    <a href="#artikel" data-v="artikel">Artikel</a>
     <a href="#diktat" data-v="diktat">Diktat</a>
-    <a href="#liste" data-v="liste">Wortliste</a>
-    <a href="#fortschritt" data-v="fortschritt">Fortschritt &amp; Fehler</a>
+    <a href="#praep" data-v="praep"><span class="lg">Verb + Präposition</span><span class="sm">Verb + Präp.</span></a>
+    <a href="#liste" data-v="liste"><span class="lg">Wortliste</span><span class="sm">Liste</span></a>
+    <a href="#fortschritt" data-v="fortschritt">Fortschritt</a>
   </nav>
 </div></header>
 <main class="wrap">
@@ -123,7 +142,7 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
   <div id="voiceWarn"></div>
 </main>
 <section class="wrap about"><h2>Über diese App</h2>
-<p>Ich heiße Muhammad Sufyan Raza. Ich habe diese App entwickelt, weil ich die Wörter für meinen Deutschkurs besser lernen wollte. Hier findest du den Wortschatz aus den Lektionen 1 bis 5 unseres Kursbuchs. Du kannst die Artikel üben, ein Diktat schreiben und die Pluralformen lernen. Wörter, die du falsch schreibst, kommen später noch einmal dran. So lernst du Schritt für Schritt.</p>
+<p>Ich heiße Muhammad Sufyan Raza. Ich habe diese App entwickelt, weil ich die Wörter für meinen Deutschkurs besser lernen wollte. Hier findest du den Wortschatz aus den Lektionen 1 bis 5 unseres Kursbuchs. Du kannst die Artikel üben, ein Diktat schreiben, die Pluralformen lernen und Verben mit Präpositionen trainieren. Wörter, die du falsch schreibst, kommen später noch einmal dran. So lernst du Schritt für Schritt.</p>
 <p>Ich hoffe, die App hilft dir auch beim Lernen. Wenn du einen Fehler findest, sag mir gern Bescheid. Viel Spaß und viel Erfolg im Kurs!</p></section>
 <footer class="wrap">Die Erklärungen sind eigene, vereinfachte Definitionen (nicht aus dem Buch). Dein Lernstand wird nur in diesem Browser gespeichert. Tastatur: Artikel mit 1 / 2 / 3, weiter mit Enter.</footer>
 <script>
@@ -144,12 +163,15 @@ DATA.forEach(L => L.sections.forEach((S, si) => S.words.forEach(e => {
   ITEMS.push(it);
 })));
 const uniq = ITEMS.filter(i => !i.dup);
+const VERBS = [{"page":"S. 358","verbs":[{"v":"abhängen","irr":true,"parts":[{"p":"von","c":"Dat"}],"ex":["Die Höhe der Stromkosten hängt {vom Verbrauch} ab.","Ob wir draußen feiern, hängt {vom Wetter} ab."],"de":"durch etwas bestimmt werden; davon beeinflusst sein","en":"to depend on","excl":[]},{"v":"absprechen","irr":true,"parts":[{"p":"mit","c":"Dat"}],"ex":["Marwan soll seine Vorschläge {mit den Kolleginnen} absprechen.","Ich spreche den Termin noch {mit meinem Chef} ab."],"de":"etwas gemeinsam vereinbaren oder klären","en":"to agree / arrange with someone","excl":[]},{"v":"abstimmen","irr":false,"parts":[{"p":"mit","c":"Dat"}],"ex":["Frau Meier muss ihre Urlaubspläne {mit ihrer Kollegin} abstimmen.","Bitte stimm die Präsentation vorher {mit dem Team} ab."],"de":"etwas so planen, dass es zu den Plänen anderer passt","en":"to coordinate with someone","excl":[{"p":"über","c":"Akk"}]},{"v":"achten","irr":false,"parts":[{"p":"auf","c":"Akk"}],"ex":["Achten Sie bei Bank-Angeboten {auf den Zins}!","Beim Schreiben musst du {auf die Artikel} achten."],"de":"aufmerksam sein; etwas beachten","en":"to pay attention to","excl":[]},{"v":"anfangen","irr":true,"parts":[{"p":"mit","c":"Dat"}],"ex":["Lassen Sie uns {mit der Sitzung} anfangen!","Morgen fange ich endlich {mit dem Sport} an."],"de":"etwas beginnen","en":"to start with / begin with","excl":[]},{"v":"ankommen","irr":true,"parts":[{"p":"auf","c":"Akk"}],"ex":["Es kommt nur {auf dich selbst} an, ob du Erfolg hast.","Bei einer Bewerbung kommt es {auf den ersten Eindruck} an."],"de":"wichtig sein; von etwas abhängen","en":"to depend on; to matter","excl":[{"p":"in","c":"Dat"},{"p":"an","c":"Dat"}]},{"v":"antworten","irr":false,"parts":[{"p":"auf","c":"Akk"}],"ex":["Ich antworte dem Chef morgen {auf seine E-Mail}, heute habe ich keine Lust mehr.","Sie hat noch nicht {auf meine Frage} geantwortet."],"de":"eine Antwort auf etwas geben","en":"to reply to / answer","excl":[]},{"v":"arbeiten","irr":false,"parts":[{"p":"an","c":"Dat"}],"ex":["{An dem Text} sollten Sie noch arbeiten.","Wir arbeiten gerade {an einem neuen Projekt}."],"de":"sich mit einer Aufgabe beschäftigen, um sie fertigzustellen","en":"to work on","excl":[{"p":"mit","c":"Dat"},{"p":"bei","c":"Dat"},{"p":"für","c":"Akk"}]},{"v":"sich ärgern","irr":false,"parts":[{"p":"über","c":"Akk"}],"ex":["Er ärgert sich {über seinen Kollegen}, der immer viel zu laut telefoniert.","Ich ärgere mich {über den Stau} jeden Morgen."],"de":"wegen etwas wütend oder unzufrieden sein","en":"to be annoyed about","excl":[]},{"v":"auffordern","irr":false,"parts":[{"p":"zu","c":"Dat"}],"ex":["Die Personalabteilung fordert die Mitarbeiter {zur Abgabe} der Urlaubsanträge auf.","Der Lehrer fordert uns {zum Sprechen} auf."],"de":"jemanden bitten oder verlangen, dass er etwas tut","en":"to call on / ask someone to do something","excl":[]},{"v":"aufhören","irr":false,"parts":[{"p":"mit","c":"Dat"}],"ex":["Endlich hat mein Kollege {mit dem Rauchen} aufgehört.","Hör bitte {mit dem Lärm} auf!"],"de":"etwas nicht mehr tun","en":"to stop (doing something)","excl":[]},{"v":"aufklären","irr":false,"parts":[{"p":"über","c":"Akk"}],"ex":["Der Journalist will die Bürger {über den Plan} des Politikers aufklären.","Der Arzt klärt die Patientin {über die Risiken} auf."],"de":"jemanden genau über etwas informieren","en":"to inform / enlighten someone about","excl":[]},{"v":"aufpassen","irr":false,"parts":[{"p":"auf","c":"Akk"}],"ex":["Kannst du {auf meinen Hund} aufpassen, während ich im Urlaub bin?","Pass {auf deine Tasche} auf!"],"de":"sich um jemanden kümmern; vorsichtig sein","en":"to look after; to watch out for","excl":[]},{"v":"sich aufregen","irr":false,"parts":[{"p":"über","c":"Akk"}],"ex":["Meine Kollegin regt sich immer {über meine Unpünktlichkeit} auf.","Reg dich nicht {über solche Kleinigkeiten} auf!"],"de":"sich über etwas sehr ärgern und nervös werden","en":"to get upset / worked up about","excl":[]},{"v":"ausgeben","irr":true,"parts":[{"p":"für","c":"Akk"}],"ex":["Unsere Firma sollte das Geld besser {für neue Computer} ausgeben.","Wie viel gibst du im Monat {für Lebensmittel} aus?"],"de":"Geld bezahlen, um etwas zu kaufen","en":"to spend (money) on","excl":[]},{"v":"sich bedanken","irr":false,"parts":[{"p":"bei","c":"Dat"},{"p":"für","c":"Akk"}],"ex":["Ich möchte mich {bei Ihnen} {für Ihre Hilfe} bedanken.","Wir bedanken uns {bei allen Kunden} {für ihr Vertrauen}."],"de":"jemandem Danke sagen","en":"to thank someone for something","excl":[]},{"v":"sich befinden","irr":true,"parts":[{"p":"in","c":"Dat"}],"ex":["Die deutsche Zentrale befindet sich {in Frankfurt}.","Der Konferenzraum befindet sich {im zweiten Stock}."],"de":"an einem Ort sein","en":"to be located in","excl":[{"p":"an","c":"Dat"},{"p":"auf","c":"Dat"},{"p":"bei","c":"Dat"}]},{"v":"beginnen","irr":true,"parts":[{"p":"mit","c":"Dat"}],"ex":["In fünf Minuten beginnen wir {mit der Besprechung}! Wenn Frau Müller dann noch nicht da ist …","Wir beginnen heute {mit Lektion 5}."],"de":"etwas anfangen","en":"to begin with / start with","excl":[]},{"v":"sich bemühen","irr":false,"parts":[{"p":"um","c":"Akk"}],"ex":["Ich bemühe mich {um einen Kredit} bei der Bank. Hoffentlich klappt es.","Er bemüht sich {um eine neue Stelle}."],"de":"sich anstrengen, um etwas zu bekommen","en":"to try to obtain; to strive for","excl":[]},{"v":"sich beraten","irr":true,"parts":[{"p":"mit","c":"Dat"}],"ex":["Er hat damit keine Erfahrung. Deshalb berät er sich {mit seiner Kollegin}.","Ich muss mich erst {mit meiner Frau} beraten."],"de":"mit jemandem über etwas sprechen, um eine Entscheidung zu treffen","en":"to consult with someone","excl":[{"p":"über","c":"Akk"}]},{"v":"berichten","irr":false,"parts":[{"p":"über","c":"Akk"}],"ex":["Alle Zeitungen berichten zurzeit {über die verschiedenen Krisen} in Europa.","Sie berichtet {über ihre Erfahrungen} im Praktikum."],"de":"Informationen über etwas geben, erzählen","en":"to report on","excl":[{"p":"von","c":"Dat"}]},{"v":"sich beschäftigen","irr":false,"parts":[{"p":"mit","c":"Dat"}],"ex":["Brigitte Schär beschäftigt sich {mit den Finanzen} der Firma.","In meiner Freizeit beschäftige ich mich {mit Programmieren}."],"de":"sich Zeit für eine Sache nehmen; an etwas arbeiten","en":"to deal with; to be occupied with","excl":[]},{"v":"sich beschweren","irr":false,"parts":[{"p":"bei","c":"Dat"},{"p":"über","c":"Akk"}],"ex":["Der Gast beschwert sich {beim Hotelmanager} {über den unfreundlichen Kellner}.","Die Mieter beschweren sich {beim Vermieter} {über die kalte Heizung}."],"de":"sagen, dass man mit etwas unzufrieden ist","en":"to complain to someone about something","excl":[]},{"v":"bestehen","irr":true,"parts":[{"p":"aus","c":"Dat"}],"ex":["Unsere Backwaren bestehen nur {aus den besten Zutaten}.","Das Team besteht {aus fünf Personen}."],"de":"als Teile haben; zusammengesetzt sein","en":"to consist of","excl":[{"p":"auf","c":"Dat"}]},{"v":"sich beteiligen","irr":false,"parts":[{"p":"an","c":"Dat"},{"p":"mit","c":"Dat"}],"ex":["Ich beteilige mich {an dem Geschenk} für die Kollegin {mit drei Euro}.","Die Firma beteiligt sich {an dem Projekt} {mit 10.000 Euro}."],"de":"bei etwas mitmachen; einen Teil beitragen","en":"to take part in / contribute to (with)","excl":[]},{"v":"sich bewerben","irr":true,"parts":[{"p":"um","c":"Akk"}],"ex":["Bewirb dich doch {um das Praktikum}.","Ich bewerbe mich {um eine Stelle} als Softwareentwickler."],"de":"sich schriftlich um eine Stelle oder einen Platz bemühen","en":"to apply for","excl":[{"p":"bei","c":"Dat"},{"p":"auf","c":"Akk"}]},{"v":"sich beziehen","irr":true,"parts":[{"p":"auf","c":"Akk"}],"ex":["Ich beziehe mich {auf Ihren Brief} vom 3. Mai.","Meine Frage bezieht sich {auf Seite 12}."],"de":"etwas als Grundlage nehmen; mit etwas zu tun haben","en":"to refer to","excl":[]},{"v":"bitten","irr":true,"parts":[{"p":"um","c":"Akk"}],"ex":["Darf ich Sie {um Ihre Hilfe} bitten?","Er bittet den Chef {um einen freien Tag}."],"de":"höflich sagen, dass man etwas möchte","en":"to ask for","excl":[]},{"v":"danken","irr":false,"parts":[{"p":"für","c":"Akk"}],"ex":["Ich danke dir {für deine Hilfe}.","Wir danken Ihnen {für Ihre schnelle Antwort}."],"de":"Danke sagen","en":"to thank (someone) for","excl":[]},{"v":"denken","irr":true,"parts":[{"p":"an","c":"Akk"}],"ex":["Sie denkt {an den netten Kollegen} aus der Vertriebsabteilung.","Denk bitte {an den Termin} morgen!"],"de":"jemanden oder etwas im Kopf haben; nicht vergessen","en":"to think of; to remember","excl":[{"p":"über","c":"Akk"}]},{"v":"deuten","irr":false,"parts":[{"p":"auf","c":"Akk"}],"ex":["„Dieser hier“, antwortet er und deutet {auf den Hebel} links unten.","Das Kind deutet {auf den großen Hund}."],"de":"mit dem Finger zeigen","en":"to point at","excl":[]},{"v":"diskutieren","irr":false,"parts":[{"p":"mit","c":"Dat"},{"p":"über","c":"Akk"}],"ex":["Ich muss ständig {mit meinem Kollegen} {über seine Aufgaben} in unserem Projekt diskutieren.","Wir diskutieren {mit der Lehrerin} {über das neue Thema}."],"de":"über ein Thema sprechen und Meinungen austauschen","en":"to discuss something with someone","excl":[]},{"v":"sich drehen","irr":false,"parts":[{"p":"um","c":"Akk"}],"ex":["Hier dreht sich alles nur {um den Preis}! Und was ist mit der Qualität?","In dem Gespräch dreht es sich {um die neue Software}."],"de":"das Thema sein; um etwas gehen","en":"to be about; to revolve around","excl":[]},{"v":"sich eignen","irr":false,"parts":[{"p":"für","c":"Akk"}],"ex":["Welche Fortbildung würde sich {für Sie} am besten eignen?","Dieser Raum eignet sich gut {für Besprechungen}."],"de":"passend oder geeignet sein","en":"to be suitable for","excl":[]},{"v":"sich einigen","irr":false,"parts":[{"p":"auf","c":"Akk"}],"ex":["Sie konnten sich nicht {auf einen neuen Termin} einigen.","Wir haben uns {auf einen Kompromiss} geeinigt."],"de":"zu einer gemeinsamen Entscheidung kommen","en":"to agree on","excl":[{"p":"über","c":"Akk"}]},{"v":"einladen","irr":true,"parts":[{"p":"zu","c":"Dat"}],"ex":["Dürfen wir Sie heute Abend {zum Essen} einladen?","Ich lade dich {zu meiner Geburtstagsfeier} ein."],"de":"jemanden bitten, zu einem Fest oder Treffen zu kommen","en":"to invite to","excl":[{"p":"in","c":"Akk"}]}]}];
+const VITEMS = [];
+VERBS.forEach(pg => pg.verbs.forEach(v => VITEMS.push({key: 'V|' + pg.page + '|' + v.v, page: pg.page, e: v})));
 
 /* ---------- storage ---------- */
 let ST = {p: {}, opt: {}};
 try { const r = localStorage.getItem('lwz-v1'); if (r) ST = Object.assign(ST, JSON.parse(r)); } catch (e) {}
 const save = () => { try { localStorage.setItem('lwz-v1', JSON.stringify(ST)); } catch (e) {} };
-const O = Object.assign({lesson: 1, sec: 'all', onlyErr: false, plural: true, types: {N:1,V:1,A:1,W:1}}, ST.opt);
+const O = Object.assign({page: 'all', pmode: 'quiz', lesson: 1, sec: 'all', onlyErr: false, plural: true, types: {N:1,V:1,A:1,W:1}}, ST.opt);
 ST.opt = O;
 const P = (k, m) => (ST.p[k] && ST.p[k][m]) || {b: 0, s: 0, w: 0};
 function record(k, m, ok) {
@@ -282,12 +304,18 @@ function optBar() {
     h += Object.keys(TYPE).map(t => `<button class="chip" data-t="${t}" aria-pressed="${!!O.types[t]}">${TYPE[t]}</button>`).join('');
     h += `<label class="tog"><input type="checkbox" id="plTog" ${O.plural ? 'checked' : ''}> Plural abfragen</label>`;
   }
+  if (view === 'praep') {
+    h += `<button class="chip" data-pm="quiz" aria-pressed="${O.pmode === 'quiz'}">Üben</button><button class="chip" data-pm="list" aria-pressed="${O.pmode === 'list'}">Übersicht</button>`;
+    if (VERBS.length > 1) h += `<select id="pgSel" aria-label="Seite"><option value="all">Alle Seiten</option>${VERBS.map(p => `<option value="${esc(p.page)}" ${O.page === p.page ? 'selected' : ''}>Anhang ${esc(p.page)}</option>`).join('')}</select>`;
+    else h += `<span class="tag" style="margin:0">Anhang ${esc(VERBS[0].page)} · ${VERBS[0].verbs.length} Verben</span>`;
+    if (O.pmode === 'quiz') h += `<label class="tog"><input type="checkbox" id="onlyErr" ${O.onlyErr ? 'checked' : ''}> Nur Fehler üben</label>`;
+  }
   if (view === 'liste') h += `<input class="search" id="q" type="search" placeholder="Wort suchen …" aria-label="Wort suchen" value="${esc(listQ)}">` + secSelect();
   $('#optBar').innerHTML = h;
 }
 
 /* ---------- article trainer ---------- */
-const sess = {a: {r: 0, f: 0, st: 0}, d: {r: 0, f: 0, st: 0}};
+const sess = {a: {r: 0, f: 0, st: 0}, d: {r: 0, f: 0, st: 0}, p: {r: 0, f: 0, st: 0}};
 let A = null;
 function statsHTML(m) { const s = sess[m]; return `<div class="stats"><span>Richtig <b>${s.r}</b></span><span>Falsch <b>${s.f}</b></span><span>Serie <b>${s.st}</b></span></div>`; }
 function emptyHTML(m) {
@@ -442,16 +470,106 @@ function fortschritt() {
     const L = uniq.filter(i => i.L === l);
     h += `<div class="prog"><h3>Lektion ${l}</h3>${progRow('Artikel', L.filter(i => i.t === 'N' && !i.e.plOnly), 'a')}${progRow('Diktat', L, 'd')}</div>`;
   });
+  VERBS.forEach(pg => { h += `<div class="prog"><h3>Verben mit Präpositionen · Anhang ${esc(pg.page)}</h3>${progRow('Verb + Präp.', VITEMS.filter(i => i.page === pg.page), 'p')}</div>`; });
   const errs = [];
   uniq.forEach(it => ['a', 'd'].forEach(m => { if (isErr(it.key, m)) errs.push([it, m, P(it.key, m).w]); }));
+  VITEMS.forEach(it => { if (isErr(it.key, 'p')) errs.push([it, 'p', P(it.key, 'p').w]); });
   errs.sort((a, b) => b[2] - a[2]);
   h += `<div class="prog"><h3>Fehlerliste (${errs.length})</h3>
     <p class="hint" style="text-align:left">Ein Wort verlässt die Liste, wenn du es 3-mal hintereinander richtig hast. Falsche Wörter kommen im Training häufiger dran.</p>
-    ${errs.length ? `<div class="row" style="margin:6px 0 12px"><button class="btn" data-go="artikel">Artikel-Fehler üben</button><button class="btn" data-go="diktat">Diktat-Fehler üben</button></div>
-    <table><thead><tr><th>Wort</th><th>Übung</th><th>Lektion</th><th>Fehler</th></tr></thead><tbody>${errs.slice(0, 80).map(([it, m, w]) => `<tr><td>${label(it.e)}</td><td>${m === 'a' ? 'Artikel' : 'Diktat'}</td><td>${it.L}</td><td class="n">${w}</td></tr>`).join('')}</tbody></table>` : '<p>Noch keine Fehler gespeichert.</p>'}
+    ${errs.length ? `<div class="row" style="margin:6px 0 12px"><button class="btn" data-go="artikel">Artikel-Fehler üben</button><button class="btn" data-go="diktat">Diktat-Fehler üben</button><button class="btn" data-go="praep">Verb-Fehler üben</button></div>
+    <table><thead><tr><th>Wort</th><th>Übung</th><th>Lektion / Seite</th><th>Fehler</th></tr></thead><tbody>${errs.slice(0, 80).map(([it, m, w]) => `<tr><td>${m === 'p' ? esc(it.e.v) + ' ' + partsHTML(it.e.parts) : label(it.e)}</td><td>${({a: 'Artikel', d: 'Diktat', p: 'Verb + Präp.'})[m]}</td><td>${m === 'p' ? esc(it.page) : it.L}</td><td class="n">${w}</td></tr>`).join('')}</tbody></table>` : '<p>Noch keine Fehler gespeichert.</p>'}
   </div>
   <div class="row"><button class="btn sec" id="reset">${resetArm ? 'Wirklich alles löschen? Nochmal klicken' : 'Lernstand zurücksetzen'}</button></div>`;
   $('#view').innerHTML = h;
+}
+
+/* ---------- verb + preposition ---------- */
+const PREPS = {aus: ['Dat'], bei: ['Dat'], mit: ['Dat'], nach: ['Dat'], von: ['Dat'], zu: ['Dat'], für: ['Akk'], um: ['Akk'], gegen: ['Akk'],
+  an: ['Akk', 'Dat'], auf: ['Akk', 'Dat'], in: ['Akk', 'Dat'], über: ['Akk', 'Dat'], vor: ['Dat', 'Akk']};
+const CONF = {auf: ['an', 'über', 'für'], an: ['auf', 'in', 'über'], über: ['auf', 'von', 'um'], um: ['für', 'über'], für: ['um', 'auf', 'über'],
+  von: ['aus', 'über', 'mit'], aus: ['von', 'mit'], mit: ['bei', 'von', 'zu'], bei: ['mit', 'an', 'von'], zu: ['nach', 'für', 'an'], nach: ['zu', 'um'], in: ['an', 'auf'], vor: ['für', 'an']};
+const psig = ps => ps.map(x => x.p + ' ' + x.c).join(';');
+const caseTag = c => `<span class="ck ${c === 'Akk' ? 'akk' : 'dat'}">${c}.</span>`;
+const partsHTML = ps => ps.map(x => `${esc(x.p)} + ${caseTag(x.c)}`).join('<span style="color:var(--mut)"> · </span>');
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function distractors(v) {
+  const right = psig(v.parts), excl = new Set(v.excl.map(x => x.p + ' ' + x.c));
+  const pri = [], conf = [], rest = [];
+  v.parts.forEach((pt, i) => {
+    const put = (np, list) => {
+      const ps = v.parts.map((x, k) => k === i ? np : x);
+      if (ps.length > 1 && ps[0].p === ps[1].p && ps[0].c === ps[1].c) return;
+      if (ps.length === 1 && excl.has(np.p + ' ' + np.c)) return;
+      if (psig(ps) !== right) list.push(ps);
+    };
+    if (PREPS[pt.p] && PREPS[pt.p].length > 1) put({p: pt.p, c: pt.c === 'Akk' ? 'Dat' : 'Akk'}, pri);
+    (CONF[pt.p] || []).forEach(q => PREPS[q].forEach(c => put({p: q, c}, conf)));
+    Object.keys(PREPS).forEach(q => { if (q !== pt.p) PREPS[q].forEach(c => put({p: q, c}, rest)); });
+  });
+  const out = [], seen = new Set([right]);
+  const take = (list, n) => { shuffle(list); for (const ps of list) { if (out.length >= 3 || n <= 0) break; const s = psig(ps); if (!seen.has(s)) { seen.add(s); out.push(ps); n--; } } };
+  take(pri, 1); take(conf, 2); take(rest, 3); take(conf, 3);
+  return out;
+}
+function blankSent(s) { return esc(s).replace(/\{([^}]*)\}/g, (m, ph) => { const w = ph.split(' '); return '<span class="blank" aria-label="Lücke">___</span>' + (w.length > 1 ? ' ' + w.slice(1).join(' ') : ''); }); }
+function markSent(s) { return esc(s).replace(/\{([^}]*)\}/g, '<mark>$1</mark>'); }
+const plainSent = s => s.replace(/[{}]/g, '');
+function vpool() {
+  return VITEMS.filter(it => (O.page === 'all' || it.page === O.page) && (!O.onlyErr || isErr(it.key, 'p')));
+}
+let V = null;
+function praep() { if (O.pmode === 'list') praepList(); else praepNew(); }
+function praepNew() {
+  const pl = vpool();
+  if (!pl.length) { $('#view').innerHTML = emptyHTML('p'); return; }
+  let cand = pl.filter(i => !recent.includes(i.key)); if (!cand.length) cand = pl;
+  const W = [6, 4, 3, 2, 1, 1], ws = cand.map(i => { const r = P(i.key, 'p'); return r.s === 0 ? 3 : W[r.b]; });
+  let x = Math.random() * ws.reduce((a, b) => a + b, 0), k = 0; while (x > ws[k]) { x -= ws[k]; k++; }
+  const it = cand[Math.min(k, cand.length - 1)];
+  recent.push(it.key); if (recent.length > Math.min(5, Math.floor(pl.length / 2))) recent.shift();
+  const e = it.e, opts = shuffle([e.parts].concat(distractors(e)));
+  V = {it, opts, done: false};
+  $('#view').innerHTML = `<div class="card" id="card">
+    <div class="meta"><span>Anhang ${esc(it.page)}${e.irr ? ' · unregelmäßig' : ''}</span><span>Fach ${P(it.key, 'p').b}/5</span></div>
+    <div class="vb">${esc(e.v)}</div>
+    <div style="text-align:center"><button class="btn sec" id="mean" aria-expanded="false" style="min-height:40px">Bedeutung</button></div>
+    <div id="meanBox"></div>
+    <p class="sub" style="margin-top:14px">Welche Präposition und welcher Kasus passen?</p>
+    <div class="opts">${opts.map((ps, i) => `<button data-o="${i}" aria-keyshortcuts="${i + 1}">${partsHTML(ps)}</button>`).join('')}</div>
+    <div class="exs" id="exs">${e.ex.map((s, i) => `<p><small>${i ? 'Weiteres Beispiel' : 'Beispiel aus dem Buch'}</small>${blankSent(s)}</p>`).join('')}</div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>${statsHTML('p')}<p class="hint">Tasten 1–4 wählen · Enter = weiter · <span class="ck akk">Akk.</span> Akkusativ · <span class="ck dat">Dat.</span> Dativ</p>`;
+}
+function showMean(force) {
+  const b = $('#meanBox'); if (!b || !V) return;
+  const open = force || !b.innerHTML;
+  b.innerHTML = open ? `<div class="mean"><div>${esc(V.it.e.de)}</div><div class="en">Englisch: ${esc(V.it.e.en)}</div></div>` : '';
+  $('#mean').setAttribute('aria-expanded', String(open));
+}
+function praepAnswer(i) {
+  if (!V || V.done) return;
+  V.done = true; track('praep-geuebt');
+  const e = V.it.e, right = psig(e.parts), ok = psig(V.opts[i]) === right;
+  record(V.it.key, 'p', ok);
+  const s = sess.p; if (ok) { s.r++; s.st++; } else { s.f++; s.st = 0; }
+  document.querySelectorAll('.opts button').forEach((b, k) => { b.disabled = true; if (psig(V.opts[k]) === right) b.classList.add('ok'); else if (k === i) b.classList.add('bad'); });
+  $('#exs').innerHTML = e.ex.map((s2, k) => `<p><small>${k ? 'Weiteres Beispiel' : 'Beispiel aus dem Buch'}</small>${markSent(s2)} <button class="sp" style="width:32px;height:32px;display:inline-grid;vertical-align:middle" data-say="${esc(plainSent(s2))}" aria-label="Satz anhören">${SPK}</button></p>`).join('');
+  showMean(true);
+  $('#fb').innerHTML = `<div class="v ${ok ? 'ok' : 'bad'}">${ok ? 'Richtig!' : 'Leider falsch.'}</div>
+    <div style="font-size:18px"><b>${esc(e.v)}</b> ${partsHTML(e.parts)}</div>
+    <div class="row"><button class="btn big" id="next">Weiter</button></div>`;
+  $('#fb').classList.add('show');
+  document.querySelector('.stats').outerHTML = statsHTML('p');
+  $('#next').focus();
+}
+function praepList() {
+  const pgs = VERBS.filter(p => O.page === 'all' || p.page === O.page);
+  $('#view').innerHTML = pgs.map(p => `<h2 class="sec">Anhang ${esc(p.page)} <span>Verben mit Präpositionen</span></h2>
+    <table class="stack vt"><thead><tr><th>Verb</th><th>Präposition + Kasus</th><th>Beispiel</th><th>Bedeutung</th></tr></thead><tbody>
+    ${p.verbs.map(v => `<tr><td class="vv">${esc(v.v)}${v.irr ? '<span class="tag">unregelm.</span>' : ''}</td><td style="white-space:nowrap">${partsHTML(v.parts)}</td>
+      <td>${markSent(v.ex[0])}</td><td>${esc(v.de)}<div style="color:var(--mut)">${esc(v.en)}</div></td></tr>`).join('')}
+    </tbody></table>`).join('');
 }
 
 /* ---------- usage counting (GoatCounter, no cookies) ---------- */
@@ -466,9 +584,9 @@ function track(name) {
 /* ---------- routing ---------- */
 function show() {
   const h = location.hash.slice(1);
-  view = ['artikel', 'diktat', 'liste', 'fortschritt'].includes(h) ? h : 'artikel';
+  view = ['artikel', 'diktat', 'praep', 'liste', 'fortschritt'].includes(h) ? h : 'artikel';
   document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === view ? 'page' : 'false'));
-  $('#lessonBar').style.display = view === 'fortschritt' ? 'none' : '';
+  $('#lessonBar').style.display = (view === 'fortschritt' || view === 'praep') ? 'none' : '';
   resetArm = false;
   lessonBar(); optBar(); render();
   track('ansicht-' + view);
@@ -476,6 +594,7 @@ function show() {
 function render() {
   if (view === 'artikel') artikelNew();
   else if (view === 'diktat') diktatNew();
+  else if (view === 'praep') praep();
   else if (view === 'liste') liste();
   else fortschritt();
 }
@@ -487,11 +606,14 @@ document.addEventListener('click', ev => {
   if (t.dataset.l !== undefined) { O.lesson = +t.dataset.l; track(view + '-lektion-' + (O.lesson || 'alle')); O.sec = 'all'; save(); lessonBar(); optBar(); render(); return; }
   if (t.dataset.t) { O.types[t.dataset.t] = O.types[t.dataset.t] ? 0 : 1; save(); optBar(); render(); return; }
   if (t.dataset.a) { artikelAnswer(t.dataset.a); return; }
+  if (t.dataset.o !== undefined) { praepAnswer(+t.dataset.o); return; }
+  if (t.dataset.pm) { O.pmode = t.dataset.pm; save(); optBar(); render(); return; }
   if (t.dataset.say) { speak(t.dataset.say); return; }
   if (t.dataset.k) { const i = $('#ans'); if (i && !i.readOnly) { const s = i.selectionStart ?? i.value.length, e2 = i.selectionEnd ?? s; i.value = i.value.slice(0, s) + t.dataset.k + i.value.slice(e2); i.focus(); i.setSelectionRange(s + 1, s + 1); } return; }
-  if (t.dataset.go) { O.onlyErr = true; O.lesson = 0; O.sec = 'all'; save(); location.hash = t.dataset.go; return; }
+  if (t.dataset.go) { O.onlyErr = true; O.lesson = 0; O.sec = 'all'; O.page = 'all'; O.pmode = 'quiz'; save(); location.hash = t.dataset.go; return; }
   switch (t.id) {
-    case 'next': view === 'artikel' ? artikelNew() : diktatNext(); break;
+    case 'next': view === 'artikel' ? artikelNew() : view === 'praep' ? praepNew() : diktatNext(); break;
+    case 'mean': showMean(false); break;
     case 'say': speak(D.step === 'pl' ? D.it.e.pl : spoken(D.it.e)); $('#ans').focus(); break;
     case 'slow': speak(D.step === 'pl' ? D.it.e.pl : spoken(D.it.e), true); $('#ans').focus(); break;
     case 'tip': $('#tipTxt').textContent = 'Erklärung: ' + D.it.e.de; $('#ans').focus(); break;
@@ -502,6 +624,7 @@ document.addEventListener('click', ev => {
 document.addEventListener('submit', ev => { ev.preventDefault(); if (ev.target.id === 'df') diktatCheck(false); });
 document.addEventListener('change', ev => {
   const t = ev.target;
+  if (t.id === 'pgSel') { O.page = t.value; save(); render(); }
   if (t.id === 'secSel') { O.sec = t.value; save(); render(); }
   if (t.id === 'onlyErr') { O.onlyErr = t.checked; save(); render(); }
   if (t.id === 'plTog') { O.plural = t.checked; save(); }
@@ -511,6 +634,10 @@ document.addEventListener('keydown', ev => {
   if (view === 'artikel' && A) {
     if (!A.done && ['1', '2', '3'].includes(ev.key)) { artikelAnswer(ART[+ev.key - 1]); ev.preventDefault(); }
     else if (A.done && ev.key === 'Enter' && !(ev.target.closest && ev.target.closest('button'))) { artikelNew(); ev.preventDefault(); }
+  }
+  if (view === 'praep' && V && O.pmode === 'quiz') {
+    if (!V.done && ['1', '2', '3', '4'].includes(ev.key)) { praepAnswer(+ev.key - 1); ev.preventDefault(); }
+    else if (V.done && ev.key === 'Enter' && !(ev.target.closest && ev.target.closest('button'))) { praepNew(); ev.preventDefault(); }
   }
   if (view === 'diktat' && D && D.done && ev.key === 'Enter' && ev.target.id === 'ans') { ev.preventDefault(); diktatNext(); }
 });

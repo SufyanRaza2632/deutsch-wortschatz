@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernwortschatz Lektion 1–6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, focused study tool — like a good language-school workbook
    IDEA: a Karteikasten (index-card box) with Leitner compartments
    PICTURE: the live index card at the top; its edge takes the article colour
-   COLOUR/TYPE: white paper, deep ink; der blue, die red, das green; Archivo + Atkinson Hyperlegible
+   COLOUR/TYPE: ice blue ground, deep ink header, one pink accent; der blue, die red, das green; Space Grotesk + Inter
    LAYOUT: tabs, then lesson chips, then the card; one column, stacks on phones */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f5f7,#121418);--paper:light-dark(#fff,#1c1f25);--ink:light-dark(#141821,#e9ebef);
---mut:light-dark(#5b6270,#9aa1ad);--line:light-dark(#dfe2e7,#2e333b);--soft:light-dark(#eef0f3,#262a31);
+--bg:light-dark(#dff1f7,#061a23);--paper:light-dark(#fff,#0d2b37);--ink:light-dark(#06222e,#e4f3f8);
+--mut:light-dark(#4d6773,#93b6c4);--line:light-dark(#c3dde7,#1f4655);--soft:light-dark(#eef7fa,#12353f);
+--head:light-dark(#06222e,#03121a);--headmut:#9cc4d3;--pink:light-dark(#e8186a,#ff4f93);
 --der:light-dark(#1f5fc8,#6ea2ff);--die:light-dark(#cf2f39,#ff7a80);--das:light-dark(#18905a,#4fd28f);--dd:light-dark(#7446c9,#b393ff);
 --ok:light-dark(#18905a,#4fd28f);--bad:light-dark(#cf2f39,#ff7a80);--acc:light-dark(#141821,#e9ebef)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.1;margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--der);outline-offset:2px}
@@ -28,7 +29,7 @@ button{cursor:pointer}
 header{background:var(--paper);border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;gap:12px;padding:16px 0 10px;flex-wrap:wrap}
 .top h1{font-size:clamp(22px,4vw,30px);font-weight:800;flex:1}
-.top h1 small{display:block;font:400 14px "Atkinson Hyperlegible",sans-serif;color:var(--mut);margin-top:4px}
+.top h1 small{display:block;font:400 14px Inter,sans-serif;color:var(--mut);margin-top:4px}
 .legend{display:flex;gap:6px;font-weight:700;font-size:14px}
 .legend span{padding:3px 9px;border-radius:99px;color:#fff}
 .tabs{display:flex;gap:4px;overflow-x:auto}
@@ -47,14 +48,14 @@ label.tog input{width:20px;height:20px;accent-color:var(--ink)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,34px);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.35);border-top:10px solid var(--soft);transition:border-color .25s}
 .card.c-der{border-top-color:var(--der)}.card.c-die{border-top-color:var(--die)}.card.c-das{border-top-color:var(--das)}.card.c-dd{border-top-color:var(--dd)}
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px}
-.word{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,7vw,50px);line-height:1.05;margin:22px 0 8px;overflow-wrap:anywhere;text-align:center}
+.word{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(30px,7vw,50px);line-height:1.05;margin:22px 0 8px;overflow-wrap:anywhere;text-align:center}
 .sub{text-align:center;color:var(--mut);min-height:1.5em}
 .arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
-.arts button{border:0;border-radius:12px;min-height:64px;font:800 24px Archivo,sans-serif;color:#fff}
+.arts button{border:0;border-radius:12px;min-height:64px;font:800 24px 'Space Grotesk',sans-serif;color:#fff}
 .arts button:disabled{opacity:.35;cursor:default}.arts button.pick{opacity:1;outline:4px solid var(--ink);outline-offset:2px}
 .fb{margin-top:20px;padding:16px;border-radius:12px;background:var(--soft);display:none}
 .fb.show{display:block}
-.fb .v{font:800 20px Archivo,sans-serif;margin-bottom:6px}
+.fb .v{font:800 20px 'Space Grotesk',sans-serif;margin-bottom:6px}
 .fb .v.ok{color:var(--ok)}.fb .v.bad{color:var(--bad)}
 .fb dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0}
 .fb dt{color:var(--mut);font-size:15px}.fb dd{margin:0}
@@ -81,7 +82,7 @@ label.tog input{width:20px;height:20px;accent-color:var(--ink)}
 .warn{background:color-mix(in srgb,var(--die) 12%,var(--paper));border:1px solid var(--die);padding:10px 14px;border-radius:10px;margin-top:14px;font-size:15px}
 /* list */
 .sec{margin:26px 0 8px;font-size:18px}
-.sec span{color:var(--mut);font:400 15px "Atkinson Hyperlegible",sans-serif}
+.sec span{color:var(--mut);font:400 15px Inter,sans-serif}
 .cat{font-size:13px;color:var(--mut);font-weight:700;margin:14px 0 4px;text-transform:none}
 .li{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.4fr);gap:4px 12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
 .li .w{font-weight:700}.li .p{color:var(--mut);font-size:15px}.li .d{font-size:15px}
@@ -90,7 +91,7 @@ label.tog input{width:20px;height:20px;accent-color:var(--ink)}
 .ck{display:inline-block;font-size:12px;font-weight:700;padding:0 5px;border-radius:5px;margin-left:3px;vertical-align:1px}
 .ck.akk{background:light-dark(#ffe1cc,#5a2e12);color:light-dark(#8a3a07,#ffc29a)}
 .ck.dat{border:1.5px solid light-dark(#6b46c1,#b9a2ff);color:light-dark(#5b37b0,#c9b6ff)}
-.vb{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(28px,6.5vw,44px);text-align:center;margin:18px 0 6px;overflow-wrap:anywhere}
+.vb{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(28px,6.5vw,44px);text-align:center;margin:18px 0 6px;overflow-wrap:anywhere}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .opts button{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;min-height:60px;padding:8px;font-weight:700;font-size:17px;line-height:1.5}
 .opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
@@ -144,6 +145,15 @@ td.n{text-align:right}td,th{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:brea
 footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 .tabs .sm{display:none}
 @media(max-width:600px){.tabs{gap:0}.tabs a{padding:12px 7px;font-size:14.5px}.tabs .lg{display:none}.tabs .sm{display:inline}.vt thead{display:none}.vt tr{display:block;padding:12px 0;border-top:1px solid var(--line)}.vt td{display:block;border:0;padding:2px 0;white-space:normal!important}.li{grid-template-columns:44px minmax(0,1fr)}.li .d{grid-column:2}.legend{display:none}.arts button{min-height:72px}}
+/* design: Eis & Tinte */
+header{background:var(--head);border:0}.top h1{color:#fff}.top h1 small{color:var(--headmut)}
+.tabs a{color:var(--headmut)}.tabs a[aria-current=page]{color:#fff;border-color:var(--pink)}
+h1,h2,h3,.word,.vb{letter-spacing:-.01em}
+.card,.gcard,.prog{border-radius:20px;box-shadow:0 22px 44px -30px rgba(6,34,46,.55)}
+.opts button,.glist button{border-radius:14px}
+.btn.big:not(.sec){background:var(--pink);color:#fff}
+.why,.rule{border-left-color:var(--pink)}
+:focus-visible{outline-color:var(--pink)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
@@ -156,7 +166,6 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
     <a href="#diktat" data-v="diktat">Diktat</a>
     <a href="#praep" data-v="praep"><span class="lg">Verb + Präposition</span><span class="sm">Verb + Präp.</span></a>
     <a href="#gram" data-v="gram">Grammatik</a>
-    <a href="#liste" data-v="liste"><span class="lg">Wortliste</span><span class="sm">Liste</span></a>
     <a href="#fortschritt" data-v="fortschritt">Fortschritt</a>
   </nav>
 </div></header>

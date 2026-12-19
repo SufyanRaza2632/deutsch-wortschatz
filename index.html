@@ -783,6 +783,40 @@ function render() {
 }
 window.addEventListener('hashchange', show);
 
+/* ---------- light usage counting (once per visitor per day) ---------- */
+const GC = (() => {
+  const day = new Date().toISOString().slice(0, 10);
+  let st = { d: day, s: {}, t: 0, m: {} };
+  try { const o = JSON.parse(localStorage.getItem('lwz-gc') || 'null'); if (o && o.d === day) st = o; } catch (e) {}
+  const save = () => { try { localStorage.setItem('lwz-gc', JSON.stringify(st)); } catch (e) {} };
+  const q = [];
+  function flush() {
+    if (!window.goatcounter || !window.goatcounter.count) return;
+    while (q.length) { const [p, t] = q.shift(); try { window.goatcounter.count({ path: p, title: t, event: true }); } catch (e) {} }
+  }
+  function send(p, t) { q.push([p, t]); flush(); }
+  setInterval(flush, 3000);
+  const NAMES = { artikel: 'Artikel', diktat: 'Diktat', praep: 'Verb + Präposition', gram: 'Grammatik', liste: 'Wortliste', fortschritt: 'Fortschritt' };
+  function section(v) {
+    if (st.s[v]) return; st.s[v] = 1; save();
+    send('abschnitt-' + v, 'Abschnitt: ' + (NAMES[v] || v));
+  }
+  // active time: page visible and used in the last 2 minutes
+  let last = Date.now();
+  ['click', 'keydown', 'touchstart', 'scroll'].forEach(e => document.addEventListener(e, () => { last = Date.now(); }, { passive: true }));
+  setInterval(() => {
+    if (document.visibilityState !== 'visible' || Date.now() - last > 120000) return;
+    st.t += 15;
+    [5, 15, 30].forEach(min => {
+      if (st.t >= min * 60 && !st.m[min]) { st.m[min] = 1; send('zeit-' + min + 'min', 'Zeit: ' + min + '+ Minuten'); }
+    });
+    save();
+  }, 15000);
+  return { section };
+})();
+window.addEventListener('hashchange', () => GC.section(view));
+setTimeout(() => GC.section(view), 0);
+
 /* ---------- events ---------- */
 document.addEventListener('click', ev => {
   const gg = ev.target.closest('[data-gg]'); if (gg) { if (GT && !GT.done) { GT.act = +gg.dataset.gg; gTextRender(); } return; }

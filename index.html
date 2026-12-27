@@ -56,7 +56,11 @@ label.tog input{width:20px;height:20px;accent-color:var(--ink)}
 .fb{margin-top:20px;padding:16px;border-radius:12px;background:var(--soft);display:none}
 .fb.show{display:block}
 .fb .v{font:800 20px 'Space Grotesk',sans-serif;margin-bottom:6px}
-.fb .v.ok{color:var(--ok)}.fb .v.bad{color:var(--bad)}
+.fb .v.ok,.fb .v.bad{color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px;line-height:1.3}
+.fb .v.ok{background:light-dark(#18905a,#1f9e63)}.fb .v.bad{background:light-dark(#cf2f39,#d6414b)}
+.fb .v.ok::before{content:'✓ ';font-size:1.1em}.fb .v.bad::before{content:'✗ ';font-size:1.1em}
+.fb .v span,.fb .v b{color:#fff!important}
+.fb .v.ok [class=der],.fb .v.ok [class=die],.fb .v.ok [class=das],.fb .v.bad [class=der],.fb .v.bad [class=die],.fb .v.bad [class=das]{color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
 .fb dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0}
 .fb dt{color:var(--mut);font-size:15px}.fb dd{margin:0}
 .rule{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ink);background:var(--paper);border-radius:6px;font-size:15px}
@@ -156,6 +160,19 @@ h1,h2,h3,.word,.vb{letter-spacing:-.01em}
 .why,.rule{border-left-color:var(--pink)}
 :focus-visible{outline-color:var(--pink)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+.card{position:relative}
+.card.res-ok{border-color:var(--ok)!important;border-width:3px;border-top-width:10px;background:color-mix(in srgb,var(--ok) 13%,var(--paper));box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 28%,transparent),0 10px 30px -18px rgba(0,0,0,.35);animation:resPop .35s ease}
+.card.res-bad{border-color:var(--bad)!important;border-width:3px;border-top-width:10px;background:color-mix(in srgb,var(--bad) 11%,var(--paper));box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 28%,transparent),0 10px 30px -18px rgba(0,0,0,.35);animation:resShake .4s ease}
+.resb{position:absolute;top:-18px;right:16px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;font:800 16px 'Space Grotesk',sans-serif;color:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.4);animation:resPop .35s ease;z-index:2}
+.resb.ok{background:light-dark(#18905a,#1f9e63)}.resb.bad{background:light-dark(#cf2f39,#d6414b)}
+.resb i{font-style:normal;font-size:19px;line-height:1}
+.arts button.right{opacity:1!important;outline:4px solid var(--ok);outline-offset:2px}
+.arts button.wrong{opacity:1!important;outline:4px solid var(--bad);outline-offset:2px;text-decoration:line-through}
+.arts button.right::after{content:' ✓'}.arts button.wrong::after{content:' ✗'}
+@keyframes resPop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:none}}
+@keyframes resShake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.card.res-ok,.card.res-bad,.resb{animation:none}}
+
 </style>
 </head>
 <body>
@@ -394,14 +411,21 @@ function artikelNew() {
     <div class="fb" id="fb" aria-live="polite"></div>
   </div>${statsHTML('a')}<p class="hint">Tasten 1 = der · 2 = die · 3 = das · Enter = weiter</p>`;
 }
+function flash(ok, label) {
+  const c = $('#card'); if (!c) return;
+  c.classList.remove('res-ok', 'res-bad'); void c.offsetWidth;
+  c.classList.add(ok ? 'res-ok' : 'res-bad');
+  const old = c.querySelector('.resb'); if (old) old.remove();
+  c.insertAdjacentHTML('afterbegin', `<span class="resb ${ok ? 'ok' : 'bad'}" role="status"><i>${ok ? '✓' : '✗'}</i>${esc(label || (ok ? 'Richtig' : 'Falsch'))}</span>`);
+}
 function artikelAnswer(a) {
   if (!A || A.done) return;
   A.done = true;
   const e = A.it.e, ok = e.art.includes(a);
   record(A.it.key, 'a', ok);
   const s = sess.a; if (ok) { s.r++; s.st++; } else { s.f++; s.st = 0; }
-  document.querySelectorAll('.arts button').forEach(b => { b.disabled = !e.art.includes(b.dataset.a) && b.dataset.a !== a; if (b.dataset.a === a) b.classList.add('pick'); });
-  $('#card').classList.add('c-' + artCls(e.art));
+  document.querySelectorAll('.arts button').forEach(b => { b.disabled = !e.art.includes(b.dataset.a) && b.dataset.a !== a; if (e.art.includes(b.dataset.a)) b.classList.add('right'); else if (b.dataset.a === a) b.classList.add('wrong'); });
+  $('#card').classList.add('c-' + artCls(e.art)); flash(ok);
   const rule = ruleFor(e);
   $('#fb').innerHTML = `<div class="v ${ok ? 'ok' : 'bad'}">${ok ? 'Richtig!' : 'Leider falsch.'} ${artHTML(e.art)} ${esc(e.w)}</div>
     <dl><dt>Plural</dt><dd>${esc(plTxt(e))}</dd><dt>Bedeutung</dt><dd>${esc(e.de)}</dd>${e.en ? `<dt>Englisch</dt><dd>${esc(e.en)}</dd>` : ''}${e.note ? `<dt>Hinweis</dt><dd>${esc(e.note)}</dd>` : ''}</dl>
@@ -467,6 +491,7 @@ function diktatCheck(giveUp) {
     else if (!ART.includes(ua)) artNote = '<div class="rule">Denk an den Artikel: der, die oder das.</div>';
   }
   if (e.t === 'N') $('#card').classList.add('c-' + artCls(e.art));
+  flash(ok, ok ? (isPl ? 'Plural richtig' : 'Richtig') : giveUp ? 'Lösung' : (isPl ? 'Plural falsch' : 'Falsch'));
   const more = !finalStep;
   $('#fb').innerHTML = `<div class="v ${ok ? 'ok' : 'bad'}">${ok ? 'Richtig!' : giveUp ? 'Lösung:' : 'Nicht ganz.'}</div>
     ${!ok && !giveUp ? `<div class="lab">Deine Antwort</div><div class="diff">${df.A || '—'}</div>` : ''}
@@ -616,7 +641,7 @@ function praepAnswer(i) {
   const s = sess.p; if (ok) { s.r++; s.st++; } else { s.f++; s.st = 0; }
   document.querySelectorAll('.opts button').forEach((b, k) => { b.disabled = true; if (psig(V.opts[k]) === right) b.classList.add('ok'); else if (k === i) b.classList.add('bad'); });
   $('#exs').innerHTML = e.ex.map((s2, k) => `<p><small>${k ? 'Weiteres Beispiel' : 'Beispiel aus dem Buch'}</small>${markSent(s2)} <button class="sp" style="width:32px;height:32px;display:inline-grid;vertical-align:middle" data-say="${esc(plainSent(s2))}" aria-label="Satz anhören">${SPK}</button></p>`).join('');
-  showMean(true);
+  showMean(true); flash(ok);
   $('#fb').innerHTML = `<div class="v ${ok ? 'ok' : 'bad'}">${ok ? 'Richtig!' : 'Leider falsch.'}</div>
     <div style="font-size:18px"><b>${esc(e.v)}</b> ${partsHTML(e.parts)}</div>
     <div class="row"><button class="btn big" id="next">Weiter</button></div>`;
@@ -706,6 +731,7 @@ function gAnswer(val) {
   gp.innerHTML = ok ? esc(val) : (val ? `<s>${esc(val)}</s>` : '') + esc(b.a[0]);
   if (G.opts) document.querySelectorAll('[data-go-o]').forEach(bt => { const v = G.opts[+bt.dataset.goO]; bt.disabled = true; if (gOk(b, v)) bt.classList.add('ok'); else if (v === val) bt.classList.add('bad'); });
   else $('#gin').readOnly = true;
+  flash(ok, ok ? 'Richtig' : val ? 'Falsch' : 'Lösung');
   const last = G.i === G.q.length - 1;
   $('#fb').innerHTML = `<div class="v ${ok ? 'ok' : 'bad'}">${ok ? 'Richtig!' : val ? 'Leider falsch.' : 'Lösung:'} <span style="color:var(--ink)">${esc(b.a.join(' / '))}</span></div>
     <div class="why"><b>Warum?</b> ${esc(b.w)}</div>
@@ -779,6 +805,8 @@ function gTextCheck() {
   GT.done = true;
   record(GT.it.key, 'g', GT.it.x.b.every((b, k) => gOk(b, GT.fill[k])));
   gTextRender();
+  const n = GT.it.x.b.filter((b, k) => gOk(b, GT.fill[k])).length, all = GT.it.x.b.length;
+  flash(n === all, n === all ? 'Alles richtig' : n + ' von ' + all + ' richtig');
 }
 
 /* ---------- routing ---------- */

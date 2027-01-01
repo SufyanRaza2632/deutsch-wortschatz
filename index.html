@@ -148,6 +148,28 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 td.n{text-align:right}td,th{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .about{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}.about h2{font-size:22px;margin-bottom:8px}.about p{max-width:68ch;margin:8px 0}
 footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
+.fbk{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}.fbk h2{font-size:22px;margin-bottom:4px}.fbk>p{max-width:68ch;margin:4px 0 14px;color:var(--mut)}
+.fbk form{max-width:620px;display:grid;gap:16px}
+.fbk label.l,.fbk .l{font-weight:700;display:block;margin-bottom:6px}
+.fbk .stars{display:flex;gap:4px;direction:rtl;justify-content:flex-end}
+.fbk .stars input{position:absolute;opacity:0;width:1px;height:1px}
+.fbk .stars label{font-size:38px;line-height:1;cursor:pointer;color:var(--line);padding:2px 4px;transition:color .15s}
+.fbk .stars label:hover,.fbk .stars label:hover~label,.fbk .stars input:checked~label{color:#f5b301}
+.fbk .stars input:focus-visible+label{outline:3px solid var(--acc);border-radius:6px}
+.fbk .starw{display:flex;align-items:center;gap:12px}.fbk .starw .stars{order:0}.fbk .starw small{color:var(--mut)}
+.fbk .cats{display:flex;flex-wrap:wrap;gap:8px}
+.fbk .cats input{position:absolute;opacity:0;width:1px;height:1px}
+.fbk .cats label{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center}
+.fbk .cats input:checked+label{background:var(--head,var(--ink));color:#fff;border-color:transparent}
+.fbk .cats input:focus-visible+label{outline:3px solid var(--acc)}
+.fbk input[type=text],.fbk textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.fbk textarea{min-height:130px;resize:vertical}
+.fbk .hp{position:absolute;left:-9999px}
+.fbk .msg{border-radius:12px;padding:12px 14px;font-weight:700;color:#fff}
+.fbk .msg.ok{background:light-dark(#18905a,#1f9e63)}.fbk .msg.bad{background:light-dark(#cf2f39,#d6414b)}
+.fbk .ctx{font-size:13px;color:var(--mut)}
+.linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;font-weight:700}
+
 .tabs .sm{display:none}
 @media(max-width:600px){.tabs{gap:0}.tabs a{padding:12px 7px;font-size:14.5px}.tabs .lg{display:none}.tabs .sm{display:inline}.vt thead{display:none}.vt tr{display:block;padding:12px 0;border-top:1px solid var(--line)}.vt td{display:block;border:0;padding:2px 0;white-space:normal!important}.li{grid-template-columns:44px minmax(0,1fr)}.li .d{grid-column:2}.legend{display:none}.arts button{min-height:72px}}
 /* design: Eis & Tinte */
@@ -195,7 +217,32 @@ h1,h2,h3,.word,.vb{letter-spacing:-.01em}
 </main>
 <section class="wrap about"><h2>Über diese App</h2>
 <p>Ich heiße Muhammad Sufyan Raza. Ich habe diese App entwickelt, weil ich die Wörter für meinen Deutschkurs besser lernen wollte. Hier findest du den Wortschatz aus den Lektionen 1 bis 7 unseres Kursbuchs und im Artikel-Training zusätzlich die 2000 häufigsten deutschen Nomen (Top 2000). Du kannst die Artikel üben, ein Diktat schreiben, die Pluralformen lernen, Verben mit Präpositionen trainieren und Grammatik üben. Wörter, die du falsch schreibst, kommen später noch einmal dran. So lernst du Schritt für Schritt.</p>
-<p>Ich hoffe, die App hilft dir auch beim Lernen. Wenn du einen Fehler findest, sag mir gern Bescheid. Viel Spaß und viel Erfolg im Kurs!</p></section>
+<p>Ich hoffe, die App hilft dir auch beim Lernen. Wenn du einen Fehler findest oder eine Idee hast, <button class="linkbtn" data-fbgo>schreib mir gern ein Feedback</button>. Viel Spaß und viel Erfolg im Kurs!</p></section>
+<section class="wrap fbk" id="feedback"><h2>Feedback</h2>
+<p>Hast du einen Fehler gefunden, ein falsches Wort gesehen oder eine Idee? Schreib mir! Dein Feedback hilft, die App besser zu machen.</p>
+<form id="fbForm" novalidate>
+  <div><span class="l" id="fbStarL">Wie gefällt dir die App?</span>
+    <div class="starw"><div class="stars" role="radiogroup" aria-labelledby="fbStarL">
+      <input type="radio" name="rating" id="st5" value="5"><label for="st5" title="5 Sterne">★</label>
+      <input type="radio" name="rating" id="st4" value="4"><label for="st4" title="4 Sterne">★</label>
+      <input type="radio" name="rating" id="st3" value="3"><label for="st3" title="3 Sterne">★</label>
+      <input type="radio" name="rating" id="st2" value="2"><label for="st2" title="2 Sterne">★</label>
+      <input type="radio" name="rating" id="st1" value="1"><label for="st1" title="1 Stern">★</label>
+    </div><small id="fbStarTxt">optional</small></div></div>
+  <div><span class="l" id="fbCatL">Worum geht es?</span>
+    <div class="cats" role="radiogroup" aria-labelledby="fbCatL">
+      <input type="radio" name="cat" id="fc1" value="Fehler in der App"><label for="fc1">Fehler in der App</label>
+      <input type="radio" name="cat" id="fc2" value="Falsches Wort / falsche Antwort"><label for="fc2">Falsches Wort</label>
+      <input type="radio" name="cat" id="fc3" value="Idee / Wunsch"><label for="fc3">Idee / Wunsch</label>
+      <input type="radio" name="cat" id="fc4" value="Sonstiges" checked><label for="fc4">Sonstiges</label>
+    </div></div>
+  <div><label class="l" for="fbName">Name <small style="font-weight:400;color:var(--mut)">(optional)</small></label><input type="text" id="fbName" maxlength="80" autocomplete="name"></div>
+  <div><label class="l" for="fbText">Dein Feedback</label><textarea id="fbText" maxlength="3000" placeholder="Was ist dir aufgefallen? Bei einem falschen Wort: Welches Wort und welche Lektion?"></textarea>
+    <div class="ctx" id="fbCtx"></div></div>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div id="fbMsg" aria-live="polite"></div>
+  <div class="row" style="margin:0"><button class="btn big" type="submit" id="fbSend">Feedback senden</button></div>
+</form></section>
 <footer class="wrap">Die Erklärungen sind eigene, vereinfachte Definitionen (nicht aus dem Buch). Dein Lernstand wird nur in diesem Browser gespeichert. Tastatur: Artikel mit 1 / 2 / 3, weiter mit Enter.</footer>
 <script>
 {
@@ -913,6 +960,7 @@ document.addEventListener('change', ev => {
 });
 document.addEventListener('input', ev => { if (ev.target.id === 'q') { listQ = ev.target.value; liste(); } });
 document.addEventListener('keydown', ev => {
+  if (ev.target.closest && ev.target.closest('#fbForm')) return;
   if (view === 'artikel' && A) {
     if (!A.done && ['1', '2', '3'].includes(ev.key)) { artikelAnswer(ART[+ev.key - 1]); ev.preventDefault(); }
     else if (A.done && ev.key === 'Enter' && !(ev.target.closest && ev.target.closest('button'))) { artikelNew(); ev.preventDefault(); }
@@ -927,6 +975,44 @@ document.addEventListener('keydown', ev => {
   }
   if (view === 'gram' && GT && !GT.done && ev.key === 'Enter' && ev.target.dataset && ev.target.dataset.gg !== undefined) { GT.act = +ev.target.dataset.gg; gTextRender(); }
   if (view === 'diktat' && D && D.done && ev.key === 'Enter' && ev.target.id === 'ans') { ev.preventDefault(); diktatNext(); }
+});
+/* ---------- feedback (Web3Forms) ---------- */
+const FB_KEY = '0342900d-0b49-4a0a-acdb-3e3b6306c71f';
+const VNAME = { artikel: 'Artikel', diktat: 'Diktat', praep: 'Verb + Präposition', gram: 'Grammatik', liste: 'Wortliste', fortschritt: 'Fortschritt' };
+function fbContext() {
+  let c = VNAME[view] || view;
+  if (view === 'artikel' || view === 'diktat') c += ' · ' + (O.lesson === 0 ? 'Alle gemischt' : LN(O.lesson));
+  const w = document.querySelector('#view .word'); if (w && w.textContent.trim()) c += ' · Wort: ' + w.textContent.trim();
+  return c;
+}
+function fbCtxShow() { const e = $('#fbCtx'); if (e) e.textContent = 'Wird automatisch mitgeschickt: ' + fbContext(); }
+document.addEventListener('focusin', ev => { if (ev.target.closest && ev.target.closest('#fbForm')) fbCtxShow(); });
+document.addEventListener('click', ev => { if (ev.target.closest('[data-fbgo]')) { fbCtxShow(); $('#feedback').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#fbText').focus({ preventScroll: true }), 400); } });
+document.addEventListener('change', ev => {
+  if (ev.target.name === 'rating') $('#fbStarTxt').textContent = ev.target.value + ' von 5 Sternen';
+});
+$('#fbForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target, msg = $('#fbMsg'), btn = $('#fbSend');
+  const text = $('#fbText').value.trim();
+  if (text.length < 3) { msg.innerHTML = '<div class="msg bad">Bitte schreib ein paar Worte in das Feedback-Feld.</div>'; $('#fbText').focus(); return; }
+  if (f.botcheck.checked) return;
+  const rating = (f.querySelector('[name=rating]:checked') || {}).value || '–';
+  const cat = (f.querySelector('[name=cat]:checked') || {}).value || 'Sonstiges';
+  const name = $('#fbName').value.trim();
+  btn.disabled = true; btn.textContent = 'Wird gesendet …'; msg.innerHTML = '';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: FB_KEY, subject: 'Feedback Deutsch-App: ' + cat + (rating !== '–' ? ' (' + rating + '★)' : ''),
+        from_name: name || 'Deutsch-App', Bewertung: rating === '–' ? 'keine' : rating + ' von 5', Kategorie: cat, Name: name || '(kein Name)',
+        Feedback: text, Bereich: fbContext(), Gerät: navigator.userAgent, botcheck: '' }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.success) throw new Error(j.message || r.status);
+    f.reset(); $('#fbStarTxt').textContent = 'optional';
+    msg.innerHTML = '<div class="msg ok">✓ Danke! Dein Feedback wurde gesendet.</div>';
+  } catch (e) {
+    msg.innerHTML = '<div class="msg bad">✗ Das Senden hat leider nicht geklappt. Bitte prüfe deine Internetverbindung und versuche es noch einmal.</div>';
+  } finally { btn.disabled = false; btn.textContent = 'Feedback senden'; }
 });
 show();
 }
